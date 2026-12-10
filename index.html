@@ -161,8 +161,8 @@ async function setupCampusMap(selected, onPick) {
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let theta = 0.78;
-  let phi = 0.86;
-  let distance = 2250;
+  let phi = 0.68;
+  let distance = 1850;
   let dragging = false;
   let panning = false;
   let lastX = 0;
@@ -214,9 +214,9 @@ async function setupCampusMap(selected, onPick) {
   }
   function reset() {
     target.set(0, 0, 0);
-    distance = 2250;
+    distance = 1850;
     theta = 0.78;
-    phi = 0.86;
+    phi = 0.68;
     popup.hidden = true;
     invalidate();
   }
@@ -323,8 +323,8 @@ function setupCampusCanvas(THREE, onPick) {
 
   const target = {x: 0, y: 0, z: 0};
   let theta = 0.78;
-  let phi = 0.86;
-  let distance = 2250;
+  let phi = 0.68;
+  let distance = 1850;
   let selected = -1;
   let dragging = false;
   let panning = false;
@@ -385,7 +385,8 @@ function setupCampusCanvas(THREE, onPick) {
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
-    polygon([[-950,-1100], [950,-1100], [950,1100], [-950,1100]].map(([x,n]) => project(x,n,-2)), '#e8e9dc');
+    ctx.fillStyle = '#e8e9dc';
+    ctx.fillRect(0, 0, width, height);
     for (const field of DATA.fields) polygon(field.map(([x,n]) => project(x,n,0)), '#c6d2ad', '#b3c29e', 0.5);
     ctx.beginPath();
     for (const [line] of DATA.paths) {
@@ -426,9 +427,9 @@ function setupCampusCanvas(THREE, onPick) {
           project(ring[i][0], ring[i][1], buildingHeight)
         ];
         const facing = Math.cos(i * 2.1 + theta) * 0.12;
-        polygon(quad, knownLandmark ? (facing > 0 ? '#82947d' : '#73866f') : (facing > 0 ? '#a6b19d' : '#929e8b'), '#7d8877', 0.35);
+      polygon(quad, knownLandmark ? (facing > 0 ? '#82947d' : '#73866f') : (facing > 0 ? '#a1ad98' : '#8d9a85'), '#768273', 0.45);
       }
-      polygon(roof, knownLandmark ? '#bac9ac' : (name === 'Campus building' ? '#d7d9c8' : '#c7d2bb'), '#7d8877', 0.7);
+      polygon(roof, knownLandmark ? '#b4c4a6' : (name === 'Campus building' ? '#c9cbb9' : '#becab2'), '#768273', 0.8);
       hitRecords.push({screen: roof.map(point => [point[0], point[1]]), building: record.building});
     }
 
@@ -488,9 +489,9 @@ function setupCampusCanvas(THREE, onPick) {
     target.x = 0;
     target.y = 0;
     target.z = 0;
-    distance = 2250;
+    distance = 1850;
     theta = 0.78;
-    phi = 0.86;
+    phi = 0.68;
     popup.hidden = true;
     render();
   }
@@ -556,7 +557,7 @@ function setupCampusCanvas(THREE, onPick) {
   const onResize = () => render();
   window.addEventListener('resize', onResize);
   if (selected >= 0) focus(selected);
-  else render();
+    else render();
 
   return {
     focus,
