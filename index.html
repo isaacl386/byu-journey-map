@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#203e37"><title>The Way to BYU · A personal atlas</title><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.174.0/build/three.module.js"}}</script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
-:root{--ink:#243c34;--ink2:#506257;--paper:#fbf8ee;--line:#d8dac9;--rust:#a3472d;--serif:Georgia,"Times New Roman",serif;--sans:"Source Sans 3","Segoe UI",Arial,sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 var(--sans)}button,a{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b85a2f;outline-offset:3px}button{touch-action:manipulation}.mast{background:#213e35;color:#fbf8ed;display:flex;align-items:center;justify-content:space-between;padding:15px clamp(18px,3.3vw,60px);border-bottom:3px solid #bc9768}.brand{display:flex;align-items:center;gap:14px}.brand svg{width:33px;height:40px}.brand h1{font:normal clamp(22px,2vw,33px)/1.1 var(--serif);margin:0}.course{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e6d8b4}.sources{border:1px solid #8b9d8e;background:transparent;color:inherit;padding:7px 13px;border-radius:4px;font-size:13px}.shell{display:grid;grid-template-columns:minmax(286px,26%) 1fr;min-height:calc(100svh - 74px)}.story{padding:clamp(18px,2.8vw,40px);padding-top:clamp(22px,3.5vh,50px);border-right:1px solid var(--line)}.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#745039}.story h2{font:normal clamp(30px,3.15vw,51px)/1.04 var(--serif);letter-spacing:-.045em;margin:12px 0}.intro{font-size:15px;line-height:1.55;color:var(--ink2);margin:0 0 24px}.rule{border-top:1px solid var(--line);padding-top:16px}.places{list-style:none;padding:0;margin:8px 0 16px}.places li{position:relative}.places li:not(:last-child):before{content:"";position:absolute;left:17px;top:35px;bottom:-13px;border-left:1px solid #c7c6ac}.place{position:relative;display:flex;align-items:center;gap:12px;border:0;background:transparent;width:100%;text-align:left;padding:8px 6px 8px 4px;border-radius:5px}.place:hover,.place[aria-pressed=true]{background:#eeeeda}.num{background:var(--paper);border:1px solid #afa88a;border-radius:50%;display:grid;place-items:center;min-width:27px;height:27px;font:italic 14px var(--serif);color:var(--rust)}.place[aria-pressed=true] .num{background:var(--rust);color:white;border-color:var(--rust)}.place strong{display:block;font:normal 17px/1.14 var(--serif)}.place small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}.maparea{min-width:0;background:#f4f2e7;display:flex;flex-direction:column}.chapters{display:flex;border-bottom:1px solid var(--line);padding:0 clamp(4px,2.2vw,35px);background:var(--paper);gap:clamp(3px,1.8vw,24px)}.chapters button{padding:17px clamp(5px,1vw,16px) 13px;border:0;border-bottom:3px solid transparent;background:transparent;white-space:nowrap;font-size:14px;font-weight:600}.chapters button[aria-pressed=true]{border-color:var(--rust);color:var(--rust)}.stage{position:relative;flex:1;min-height:420px;isolation:isolate;overflow:hidden}.stage>#map,.stage>#campus3d{position:absolute;width:100%;height:100%;inset:0;background:#dce9e7}.stage>#campus3d{overflow:hidden;background:#dfe9e4}.stage>#campus3d iframe{display:block;width:100%;height:100%;border:0;background:#dfe9e4}.stage>#campus3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.stage>#campus3d canvas:active{cursor:grabbing}.campus-inspector{position:absolute;right:18px;bottom:18px;display:grid;gap:3px;min-width:190px;max-width:min(300px,70%);padding:12px 15px;border:1px solid #d5d7c7;border-radius:8px;background:#fffdf2f2;box-shadow:0 4px 18px #263d3026;color:#243c34;pointer-events:none}.campus-inspector strong{font:normal 19px var(--serif)}.campus-inspector span{font-size:12px;color:#536157}.scene-help{position:absolute;left:14px;bottom:14px;border:1px solid #d5d7c7;border-radius:7px;padding:8px 11px;background:#fffdf2e8;color:#435b50;font-size:11px;pointer-events:none}.leaflet-container{font:13px/1.45 var(--sans);background:#e4ecea}.leaflet-control-layers,.leaflet-bar a{color:#243c34!important;background:#fffdf4!important;border-color:#bec6b6!important}.leaflet-control-layers-expanded{padding:9px 11px}.leaflet-control-attribution{font-size:10px!important;background:#fbf8eedd!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fffdf5;color:#243c34}.leaflet-popup-content{min-width:150px}.leaflet-popup-content h3{font:normal 19px var(--serif);margin:0 0 5px}.leaflet-popup-content p{margin:4px 0;color:#536157}.leaflet-popup-content a{color:#235e52}.map-pin{background:transparent;border:0}.map-pin span{display:grid;place-items:center;width:28px;height:28px;border:2px solid #fffdf4;border-radius:50%;background:#a3472d;color:white;font:bold 12px var(--sans);box-shadow:0 1px 5px #152c284d}.map-pin.return span{background:#245b53}.map-pin.campus span{background:#245b53}.leaflet-tooltip.campus-label{background:#fffdf4;border:1px solid #bec6b6;color:#243c34;font:600 11px var(--sans);padding:3px 7px;box-shadow:0 1px 4px #243c3422}.leaflet-tooltip.campus-label:before{display:none}.campus-building{filter:drop-shadow(2px 3px 1px #41544255)}.tools{position:absolute;left:58px;top:12px;display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}.tools button{background:#fffdf4f2;border:1px solid #c7c9b4;border-radius:4px;height:33px;min-width:35px;box-shadow:0 1px 4px #29423912;font-weight:600}.tools #fit{padding:0 9px;font-size:12px}.tools button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}.mapfoot{border-top:1px solid #c8ccbb;padding:10px clamp(12px,2vw,30px);display:flex;gap:14px;justify-content:space-between;align-items:center;color:#435b50;font-size:11px;background:#f5f4e9}.legend{display:flex;gap:15px;flex-wrap:wrap}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{width:23px;border-top:3px solid var(--rust)}.swatch.dash{border-top-style:dashed}.swatch.dark{border-color:#34675f}.mapfoot a,dialog a{color:#235e52}.caption{font:italic 14px/1.45 var(--serif);color:#55634e;margin:15px 0 0}.model-link{display:inline-block;margin-top:8px;font-style:normal;font-weight:650;color:#285e51;text-decoration-thickness:1px;text-underline-offset:3px}.status{margin-top:18px;color:#5a675d;font-size:12px}dialog{border:1px solid #b9c2aa;border-radius:8px;padding:clamp(18px,4vw,35px);max-width:min(560px,90vw);max-height:85svh;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#142e28a6}dialog h2{font:normal 30px var(--serif);margin:0 0 10px}dialog p{line-height:1.55}dialog a{overflow-wrap:anywhere}dialog button{float:right;background:transparent;border:1px solid #b4bba6;border-radius:4px;padding:4px 10px}#map text{user-select:none}#map [role=button]{cursor:pointer}
+:root{--ink:#243c34;--ink2:#506257;--paper:#fbf8ee;--line:#d8dac9;--rust:#a3472d;--serif:Georgia,"Times New Roman",serif;--sans:"Source Sans 3","Segoe UI",Arial,sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 var(--sans)}button,a{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b85a2f;outline-offset:3px}button{touch-action:manipulation}.mast{background:#213e35;color:#fbf8ed;display:flex;align-items:center;justify-content:space-between;padding:15px clamp(18px,3.3vw,60px);border-bottom:3px solid #bc9768}.brand{display:flex;align-items:center;gap:14px}.brand svg{width:33px;height:40px}.brand h1{font:normal clamp(22px,2vw,33px)/1.1 var(--serif);margin:0}.course{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e6d8b4}.sources{border:1px solid #8b9d8e;background:transparent;color:inherit;padding:7px 13px;border-radius:4px;font-size:13px}.shell{display:grid;grid-template-columns:minmax(286px,26%) 1fr;min-height:calc(100svh - 74px)}.story{padding:clamp(18px,2.8vw,40px);padding-top:clamp(22px,3.5vh,50px);border-right:1px solid var(--line)}.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#745039}.story h2{font:normal clamp(30px,3.15vw,51px)/1.04 var(--serif);letter-spacing:-.045em;margin:12px 0}.intro{font-size:15px;line-height:1.55;color:var(--ink2);margin:0 0 24px}.rule{border-top:1px solid var(--line);padding-top:16px}.places{list-style:none;padding:0;margin:8px 0 16px}.places li{position:relative}.places li:not(:last-child):before{content:"";position:absolute;left:17px;top:35px;bottom:-13px;border-left:1px solid #c7c6ac}.place{position:relative;display:flex;align-items:center;gap:12px;border:0;background:transparent;width:100%;text-align:left;padding:8px 6px 8px 4px;border-radius:5px}.place:hover,.place[aria-pressed=true]{background:#eeeeda}.num{background:var(--paper);border:1px solid #afa88a;border-radius:50%;display:grid;place-items:center;min-width:27px;height:27px;font:italic 14px var(--serif);color:var(--rust)}.place[aria-pressed=true] .num{background:var(--rust);color:white;border-color:var(--rust)}.place strong{display:block;font:normal 17px/1.14 var(--serif)}.place small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}.maparea{min-width:0;background:#f4f2e7;display:flex;flex-direction:column}.chapters{display:flex;border-bottom:1px solid var(--line);padding:0 clamp(4px,2.2vw,35px);background:var(--paper);gap:clamp(3px,1.8vw,24px)}.chapters button{padding:17px clamp(5px,1vw,16px) 13px;border:0;border-bottom:3px solid transparent;background:transparent;white-space:nowrap;font-size:14px;font-weight:600}.chapters button[aria-pressed=true]{border-color:var(--rust);color:var(--rust)}.stage{position:relative;flex:1;min-height:420px;isolation:isolate;overflow:hidden}.stage>#map,.stage>#campus3d{position:absolute;width:100%;height:100%;inset:0;background:#dce9e7}.stage>#campus3d{overflow:hidden;background:#dfe9e4}.stage>#campus3d iframe{display:block;width:100%;height:100%;border:0;background:#dfe9e4}.stage>#campus3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.stage>#campus3d canvas:active{cursor:grabbing}.campus-inspector{position:absolute;right:18px;bottom:18px;display:grid;gap:3px;min-width:190px;max-width:min(390px,70%);max-height:min(44vh,390px);overflow:auto;padding:12px 15px;border:1px solid #d5d7c7;border-radius:8px;background:#fffdf2f2;box-shadow:0 4px 18px #263d3026;color:#243c34;pointer-events:auto}.campus-inspector strong{font:normal 19px var(--serif)}.campus-inspector span{font-size:12px;color:#536157}.campus-inspector p{font-size:13px;line-height:1.5;margin:6px 0 0;color:#354b40}.scene-help{position:absolute;left:14px;bottom:14px;border:1px solid #d5d7c7;border-radius:7px;padding:8px 11px;background:#fffdf2e8;color:#435b50;font-size:11px;pointer-events:none}.leaflet-container{font:13px/1.45 var(--sans);background:#e4ecea}.leaflet-control-layers,.leaflet-bar a{color:#243c34!important;background:#fffdf4!important;border-color:#bec6b6!important}.leaflet-control-layers-expanded{padding:9px 11px}.leaflet-control-attribution{font-size:10px!important;background:#fbf8eedd!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fffdf5;color:#243c34}.leaflet-popup-content{min-width:150px}.leaflet-popup-content h3{font:normal 19px var(--serif);margin:0 0 5px}.leaflet-popup-content p{margin:4px 0;color:#536157}.leaflet-popup-content a{color:#235e52}.map-pin{background:transparent;border:0}.map-pin span{display:grid;place-items:center;width:28px;height:28px;border:2px solid #fffdf4;border-radius:50%;background:#a3472d;color:white;font:bold 12px var(--sans);box-shadow:0 1px 5px #152c284d}.map-pin.return span{background:#245b53}.map-pin.campus span{background:#245b53}.leaflet-tooltip.campus-label{background:#fffdf4;border:1px solid #bec6b6;color:#243c34;font:600 11px var(--sans);padding:3px 7px;box-shadow:0 1px 4px #243c3422}.leaflet-tooltip.campus-label:before{display:none}.campus-building{filter:drop-shadow(2px 3px 1px #41544255)}.tools{position:absolute;left:58px;top:12px;display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}.tools button{background:#fffdf4f2;border:1px solid #c7c9b4;border-radius:4px;height:33px;min-width:35px;box-shadow:0 1px 4px #29423912;font-weight:600}.tools #fit{padding:0 9px;font-size:12px}.tools button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}.mapfoot{border-top:1px solid #c8ccbb;padding:10px clamp(12px,2vw,30px);display:flex;gap:14px;justify-content:space-between;align-items:center;color:#435b50;font-size:11px;background:#f5f4e9}.legend{display:flex;gap:15px;flex-wrap:wrap}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{width:23px;border-top:3px solid var(--rust)}.swatch.dash{border-top-style:dashed}.swatch.dark{border-color:#34675f}.mapfoot a,dialog a{color:#235e52}.caption{font:italic 14px/1.45 var(--serif);color:#55634e;margin:15px 0 0}.model-link{display:inline-block;margin-top:8px;font-style:normal;font-weight:650;color:#285e51;text-decoration-thickness:1px;text-underline-offset:3px}.status{margin-top:18px;color:#5a675d;font-size:12px}dialog{border:1px solid #b9c2aa;border-radius:8px;padding:clamp(18px,4vw,35px);max-width:min(560px,90vw);max-height:85svh;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#142e28a6}dialog h2{font:normal 30px var(--serif);margin:0 0 10px}dialog p{line-height:1.55}dialog a{overflow-wrap:anywhere}dialog button{float:right;background:transparent;border:1px solid #b4bba6;border-radius:4px;padding:4px 10px}#map text{user-select:none}#map [role=button]{cursor:pointer}
 @media(min-width:761px){.shell{height:calc(100svh - 77px);min-height:520px}.story{overflow:auto}.stage{min-height:350px}}
 @media(max-width:760px){.mast{padding:10px 15px}.brand{gap:8px}.brand svg{width:24px;height:33px}.course{font-size:9px}.shell{display:flex;flex-direction:column}.maparea{order:-1}.chapters{justify-content:space-around;gap:0}.chapters button{font-size:12px;padding:11px 3px 9px}.stage{height:50svh;min-height:290px;flex:none}.mapfoot{align-items:flex-start;gap:5px;flex-wrap:wrap;font-size:10px;padding:7px 12px}.legend{gap:8px}.story{padding:19px 20px 26px}.story h2{font-size:32px}.intro{margin-bottom:12px}.places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 7px}.places li:before{display:none}.place{gap:7px}.place strong{font-size:15px}.place small{font-size:11px}.tools{right:auto;top:7px}.tools button{height:30px;min-width:31px}}
 </style></head><body>
@@ -9,7 +9,7 @@
 <section class="maparea" aria-label="Interactive map"><nav class="chapters" aria-label="Map chapters"><button>The handcart trail</button><button>My journey</button><button>BYU in 3D</button></nav><div class="stage"><div id="map" role="application" aria-label="Interactive Leaflet map"></div><div id="campus3d" role="application" aria-label="Interactive three-dimensional BYU campus map" hidden></div><div class="tools"><button id="campusFallbackBtn" hidden>Use footprint 3D</button><button id="fit">Reset view</button></div><div class="scene-help" id="sceneHelp" hidden>Drag to orbit · Shift-drag to pan · Scroll to zoom · Click a building for details</div></div><footer class="mapfoot"><div class="legend" id="legend"></div><span id="credit"></span></footer></section></main>
 <dialog id="sources"><button id="closeBtn">Close</button><h2>Map sources</h2>
 <p><b>The Willie company.</b> Selected stops follow the 1856 company history. The solid line follows the generalized Mormon Pioneer National Historic Trail west of Florence. Dashed segments across Iowa connect historical stops. <a href="https://byustudies.byu.edu/online-book/the-willie-handcart-company/introduction-the-willie-handcart-company">BYU Studies</a> · <a href="https://byustudies.byu.edu/online-book/the-willie-handcart-company/chapter-3-iowa-city-iowa-to-florence-nebraska-territory">Iowa trail journal</a> · <a href="https://history.churchofjesuschrist.org/chd/individual/john-linford-1808?lang=eng">John Linford’s record</a> · <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/04/16cook?lang=eng">Elder Cook’s April 2025 talk</a> · <a href="https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/National_Scenic_and_Historic_Trails_NSHT/FeatureServer">National trail GIS</a></p>
-<p><b>My journey.</b> The sequence and places come from the map’s creator. The lines connect approximate city locations. The city-to-city lines are schematic and do not represent recorded flight paths.</p>
+<p><b>My journey.</b> The sequence and places come from the map’s creator. Las Vegas is his birthplace. The Trail of Hope marker honors his fourth-great-grandfather and is separate from his personal route. The Nauvoo crossing was at the Mississippi River. Lines connect approximate city locations and are schematic, not recorded flight paths. The plaque photo was provided by the creator.</p>
 <p><b>BYU in 3D.</b> Explore BYU ROAM’s full-campus photogrammetry model directly in this panel. Drag and zoom to move through the campus. If the hosted model does not load, choose “Use footprint 3D” to switch to the map’s 386 OpenStreetMap building footprints and estimated heights.</p>
 <p><b>Campus photo model.</b> Full BYU campus 3MX viewer provided by <a href="https://prismweb.groups.et.byu.net/gallery2/byu-3d-campus-model-2020/">BYU ROAM</a>. The local fallback uses <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors (ODbL)</a>; mapped building heights are estimates.</p>
 </dialog>
@@ -19,12 +19,12 @@
 const packed=Uint8Array.from(atob(document.getElementById('map-data').textContent.trim()),c=>c.charCodeAt(0));
 const DATA=JSON.parse(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
 const campusPlaces = [
-  {name: 'Marriott Center', sub: 'Arena', xy: [-111.64937, 40.25409]},
-  {name: 'LaVell Edwards Stadium', sub: 'Football stadium', xy: [-111.65458, 40.25755]},
-  {name: 'Harold B. Lee Library', sub: 'Campus library', xy: [-111.6495, 40.2488]},
-  {name: 'Helaman Halls', sub: 'Residence halls', xy: [-111.65403, 40.25136]},
-  {name: 'Cannon Center', sub: 'Dining center', xy: [-111.65291, 40.25248]},
-  {name: 'Wilkinson Student Center', sub: 'Student center', xy: [-111.64753, 40.24857]}
+  {name: 'Marriott Center', sub: 'Arena', xy: [-111.64937, 40.25409], story: 'Here, I was taught by Apostles and other speakers and inspired to serve and uplift those around me. This place is incredible because one day it can be a place of insane excitement and tension (basketball games) and the next day an incredibly spiritual place (devotionals).'},
+  {name: 'LaVell Edwards Stadium', sub: 'Football stadium', xy: [-111.65458, 40.25755], story: 'I will never forget the electric atmosphere of the Notre Dame game. Aside from it being great dad lore someday, I strengthened a lot of friendships and had a great time. The football games are definitely a huge part of the BYU experience.'},
+  {name: 'Harold B. Lee Library', sub: 'Campus library', xy: [-111.6495, 40.2488], story: 'Some of my most intense study sessions were here. I learned so much about myself through these times. It was also a great place to meet girls, surprisingly enough. If you don’t mind interrupting some study sessions, you can get numbers pretty easily because getting asked out is a lot more exciting than studying for an exam.'},
+  {name: 'Helaman Halls', sub: 'Residence halls', xy: [-111.65403, 40.25136], story: 'This is where I lived during my first semester. One of my friends I hang out with all the time is a guy I met in the first few days while everyone was moving in. There were lots of fun times and late nights. I usually study the scriptures and pray in my dorm, so it is also a place where I learned about Jesus and came closer to Him.'},
+  {name: 'Cannon Center', sub: 'Dining center', xy: [-111.65291, 40.25248], story: 'Here I made a lot of friends. The food isn’t so good, so it is honestly more entertaining to talk to people. Besides the cafeteria, I had a lot of ward activities here and picked up all my packages, which added to my joy as a BYU student.'},
+  {name: 'Wilkinson Student Center', sub: 'Student center', xy: [-111.64753, 40.24857], story: 'Anything can happen at the Wilk. One of my best memories was going to the LARPing club with my friends on club opening night. It was super random and we never went back, but it taught me to have fun doing random things. I tried to do that more this semester, and it made for a lot of great memories, whether swing dancing at the Wilk or getting free food at a random ward dinner we stumbled into.'}
 ];
 
 function campusLocal(xy) {
@@ -54,13 +54,14 @@ function setupCampusMap(selected, onPick) {
     host.append(popup);
   }
 
-  function showInfo(title, detail) {
+  function showInfo(title, detail, story = '') {
     popup.replaceChildren();
     const heading = document.createElement('strong');
     heading.textContent = title;
     const description = document.createElement('span');
     description.textContent = detail;
     popup.append(heading, description);
+    if (story) { const paragraph = document.createElement('p'); paragraph.textContent = story; popup.append(paragraph); }
     popup.hidden = false;
   }
 
@@ -70,7 +71,7 @@ function setupCampusMap(selected, onPick) {
       if (fallbackScene) fallbackScene.focus(index);
       else {
         onPick(index);
-        showInfo(campusPlaces[index].name, `${campusPlaces[index].sub} · Explore this location in the full campus model.`);
+        showInfo(campusPlaces[index].name, `${campusPlaces[index].sub} · Explore this location in the full campus model.`, campusPlaces[index].story);
       }
     },
     reset() {
@@ -268,17 +269,18 @@ async function setupFootprintMap(selected, onPick) {
     pinGroup.children.forEach(part => {
       if (part.material) part.material.color.set(part.userData.placeIndex === index ? '#a3472d' : '#477d68');
     });
-    showInfo(campusPlaces[index].name, campusPlaces[index].sub);
+    showInfo(campusPlaces[index].name, campusPlaces[index].sub, campusPlaces[index].story);
     onPick(index);
     invalidate();
   }
-  function showInfo(title, detail) {
+  function showInfo(title, detail, story = '') {
     popup.replaceChildren();
     const heading = document.createElement('strong');
     heading.textContent = title;
     const description = document.createElement('span');
     description.textContent = detail;
     popup.append(heading, description);
+    if (story) { const paragraph = document.createElement('p'); paragraph.textContent = story; popup.append(paragraph); }
     popup.hidden = false;
   }
   function reset() {
@@ -529,13 +531,14 @@ function setupCampusCanvas(THREE, onPick) {
     features.hitRecords = hitRecords;
   }
 
-  function showInfo(title, detail) {
+  function showInfo(title, detail, story = '') {
     popup.replaceChildren();
     const heading = document.createElement('strong');
     heading.textContent = title;
     const description = document.createElement('span');
     description.textContent = detail;
     popup.append(heading, description);
+    if (story) { const paragraph = document.createElement('p'); paragraph.textContent = story; popup.append(paragraph); }
     popup.hidden = false;
   }
 
@@ -548,7 +551,7 @@ function setupCampusCanvas(THREE, onPick) {
     distance = 560;
     phi = 0.78;
     theta = 0.76;
-    showInfo(campusPlaces[index].name, campusPlaces[index].sub);
+    showInfo(campusPlaces[index].name, campusPlaces[index].sub, campusPlaces[index].story);
     onPick(index);
     render();
   }
@@ -690,9 +693,24 @@ function pointPopup(place, index, chapter, link) {
   detail.textContent = place.sub;
   content.append(heading, detail);
 
+  if (place.history) {
+    const story = document.createElement('p');
+    story.textContent = 'In 1846, the Willie company’s family story began along the Mississippi at Nauvoo. John Linford’s name appears on a nearby pioneer memorial plaque.';
+    content.append(story);
+    const image = document.createElement('img');
+    image.src = 'assets/IMG_7395.webp';
+    image.alt = 'Pioneer memorial plaque showing John Linford’s name';
+    image.loading = 'lazy';
+    image.style.cssText = 'display:block;width:100%;max-height:200px;object-fit:cover;border-radius:5px;margin:8px 0';
+    content.append(image);
+    const caption = document.createElement('small');
+    caption.textContent = 'Photo by the map’s creator · John Linford’s name on the plaque';
+    content.append(caption);
+  }
+
   if (chapter === 0 && index === 6) {
     const story = document.createElement('p');
-    story.textContent = 'John Linford died at Sixth Crossing in October 1856. His family continued to Utah.';
+    story.textContent = 'John Linford died at Sixth Crossing in October 1856. His family continued to Utah. In the film 17 Miracles, actor David Nibley portrays him.';
     content.append(story);
     const quote = document.createElement('blockquote');
     quote.textContent = '“I do not regret all we have gone through if our boys can grow up and raise their families in Zion.”';
@@ -764,8 +782,9 @@ function addHistoricRoute(map, places) {
 
 function addPersonalRoute(places) {
   const group = L.layerGroup();
-  const firstHalf = places.slice(0, 3).map(place => coordinate(place.xy));
-  const returnHalf = places.slice(2).map(place => coordinate(place.xy));
+  const personalPlaces = places.filter(place => !place.history);
+  const firstHalf = personalPlaces.slice(0, 3).map(place => coordinate(place.xy));
+  const returnHalf = personalPlaces.slice(2).map(place => coordinate(place.xy));
 
   L.polyline(firstHalf, {
     color: '#a3472d',
@@ -811,14 +830,14 @@ function setupAtlasMap(chapter, places, onPick) {
 }
 
 const byId = id => document.getElementById(id);
-const stop = (name, sub, xy) => ({name, sub, xy});
+const stop = (name, sub, xy, extra = {}) => ({name, sub, xy, ...extra});
 const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 const chapters = [
   {
     period: 'Family history · 1856',
     title: 'The handcart trail',
-    intro: 'My fourth-great-grandfather, John Linford, traveled west with the Willie Handcart Company. He died at Sixth Crossing. His family continued to Utah.',
+    intro: 'My fourth-great-grandfather, John Linford, traveled west with the Willie Handcart Company. He died at Sixth Crossing, and his family continued to Utah. His story connects my family to the pioneer journey.',
     label: 'Trail stops · east to west',
     places: [
       stop('Iowa City area', 'Outfitting camp · Coralville', [-91.592, 41.677]),
@@ -837,16 +856,17 @@ const chapters = [
   {
     period: 'Personal journey · Nevada to Provo',
     title: 'My way to BYU',
-    intro: 'My route took me from Nevada to Buenos Aires, where I served a two-year mission for The Church of Jesus Christ of Latter-day Saints. I returned to Moapa Valley before coming to BYU.',
+    intro: 'Las Vegas is where my story begins. I served a two-year mission in Buenos Aires, Argentina, returned to Moapa Valley, and then came to BYU. The Nauvoo marker honors my fourth-great-grandfather’s story; it is family history, not a stop on my personal route.',
     label: 'Places in travel order',
     places: [
-      stop('Las Vegas', 'Nevada · starting point', [-115.14, 36.17]),
+      stop('Las Vegas', 'Nevada · birthplace', [-115.14, 36.17]),
       stop('Moapa Valley', 'Nevada · before my mission', [-114.47, 36.60]),
+      stop('Trail of Hope', 'Nauvoo, Illinois · John Linford family history', [-91.3923, 40.5417], {history: true}),
       stop('Buenos Aires', 'Argentina · two-year mission', [-58.38, -34.60]),
       stop('Moapa Valley', 'Nevada · return', [-114.47, 36.60]),
       stop('Brigham Young University', 'Provo, Utah', [-111.65, 40.25])
     ],
-    note: 'The route shows the order of the places in my journey. City connections are illustrative, not recorded flight paths.',
+    note: 'The colored route connects places from my life in sequence. The Trail of Hope marker is a separate family-history point. Lines are illustrative, not recorded flight paths.',
     legend: [['', 'Journey to Buenos Aires'], ['dark', 'Return via Moapa Valley']],
     credit: 'City and state locations · Natural Earth · U.S. Census'
   },
