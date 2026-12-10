@@ -47,10 +47,7 @@ async function setupCampusMap(selected, onPick) {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   } catch {
-    const {SVGRenderer} = await import('https://unpkg.com/three@0.174.0/examples/jsm/renderers/SVGRenderer.js');
-    renderer = new SVGRenderer();
-    renderer.setQuality('high');
-    vectorFallback = true;
+    return setupCampusCanvas(THREE, onPick);
   }
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   host.append(renderer.domElement);
@@ -313,6 +310,268 @@ function campusShape(THREE, ring) {
   });
   shape.closePath();
   return shape;
+}
+
+function setupCampusCanvas(THREE, onPick) {
+  const host = document.getElementById('campus3d');
+  host.replaceChildren();
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-label', '3D campus map with orbit, pan, and zoom controls');
+  host.append(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas rendering is unavailable.');
+
+  const target = {x: 0, y: 0, z: 0};
+  let theta = 0.78;
+  let phi = 0.86;
+  let distance = 2250;
+  let selected = -1;
+  let dragging = false;
+  let panning = false;
+  let startX = 0;
+  let startY = 0;
+  let lastX = 0;
+  let lastY = 0;
+  let width = 1;
+  let height = 1;
+  let pixelRatio = 1;
+  let renderedBuildings = [];
+  let renderedPins = [];
+  let popup = document.createElement('div');
+  popup.className = 'campus-inspector';
+  popup.hidden = true;
+  host.append(popup);
+
+  const features = DATA.buildings.map(([ring, heightM, name], id) => {
+    const points = ring.slice(0, -1);
+    const center = points.reduce((sum, point) => [sum[0] + point[0] / points.length, sum[1] + point[1] / points.length], [0, 0]);
+    const knownLandmark = campusPlaces.some(place => name && name.toLowerCase().includes(place.name.split(' ')[0].toLowerCase()));
+    return {ring: points, height: Math.max(5, Number(heightM) || 9), name: name || 'Campus building', center, knownLandmark, id};
+  });
+
+  function project(east, north, elev = 0) {
+    const x = east - target.x;
+    const y = elev - target.y;
+    const z = -north - target.z;
+    const ct = Math.cos(theta), st = Math.sin(theta);
+    const cp = Math.cos(phi), sp = Math.sin(phi);
+    const right = x * ct - z * st;
+    const up = -x * cp * st + y * sp - z * cp * ct;
+    const depth = x * sp * st + y * cp + z * sp * ct;
+    const focal = height / (2 * Math.tan(38 * Math.PI / 360));
+    const perspective = focal / Math.max(80, distance - depth);
+    return [width / 2 + right * perspective, height / 2 - up * perspective, depth];
+  }
+
+  function polygon(points, fill, stroke, lineWidth = 0.7) {
+    if (!points.length) return;
+    ctx.beginPath();
+    ctx.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
+  }
+
+  function render() {
+    const rect = host.getBoundingClientRect();
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    polygon([[-950,-1100], [950,-1100], [950,1100], [-950,1100]].map(([x,n]) => project(x,n,-2)), '#e8e9dc');
+    for (const field of DATA.fields) polygon(field.map(([x,n]) => project(x,n,0)), '#c6d2ad', '#b3c29e', 0.5);
+    ctx.beginPath();
+    for (const [line] of DATA.paths) {
+      const stride = Math.max(1, Math.ceil((line.length - 1) / 8));
+      let previous = line[0];
+      const start = project(previous[0], previous[1], 0.5);
+      ctx.moveTo(start[0], start[1]);
+      for (let i = stride; i < line.length; i += stride) {
+        previous = line[i];
+        const point = project(previous[0], previous[1], 0.5);
+        ctx.lineTo(point[0], point[1]);
+      }
+      if (previous !== line[line.length - 1]) {
+        const point = project(line[line.length - 1][0], line[line.length - 1][1], 0.5);
+        ctx.lineTo(point[0], point[1]);
+      }
+    }
+    ctx.strokeStyle = '#c3c9bb';
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.8;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    renderedBuildings = features.map(building => ({
+      building,
+      depth: project(building.center[0], building.center[1], building.height / 2)[2]
+    })).sort((a, b) => a.depth - b.depth);
+    const hitRecords = [];
+    for (const record of renderedBuildings) {
+      const {ring, height: buildingHeight, name, knownLandmark} = record.building;
+      const roof = ring.map(([x,n]) => project(x,n,buildingHeight));
+      for (let i = 0; i < ring.length; i++) {
+        const j = (i + 1) % ring.length;
+        const quad = [
+          project(ring[i][0], ring[i][1], 0),
+          project(ring[j][0], ring[j][1], 0),
+          project(ring[j][0], ring[j][1], buildingHeight),
+          project(ring[i][0], ring[i][1], buildingHeight)
+        ];
+        const facing = Math.cos(i * 2.1 + theta) * 0.12;
+        polygon(quad, knownLandmark ? (facing > 0 ? '#82947d' : '#73866f') : (facing > 0 ? '#a6b19d' : '#929e8b'), '#7d8877', 0.35);
+      }
+      polygon(roof, knownLandmark ? '#bac9ac' : (name === 'Campus building' ? '#d7d9c8' : '#c7d2bb'), '#7d8877', 0.7);
+      hitRecords.push({screen: roof.map(point => [point[0], point[1]]), building: record.building});
+    }
+
+    renderedPins = campusPlaces.map((place, index) => {
+      const [x, north] = campusLocal(place.xy);
+      const base = project(x, north, 0);
+      const top = project(x, north, 35);
+      ctx.beginPath();
+      ctx.moveTo(base[0], base[1]);
+      ctx.lineTo(top[0], top[1]);
+      ctx.strokeStyle = index === selected ? '#a3472d' : '#3e7563';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(top[0], top[1], 9, 0, Math.PI * 2);
+      ctx.fillStyle = index === selected ? '#a3472d' : '#3e7563';
+      ctx.fill();
+      ctx.strokeStyle = '#fffdf4';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#fffdf4';
+      ctx.font = 'bold 10px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(index + 1), top[0], top[1] + 0.5);
+      return {index, x: top[0], y: top[1]};
+    });
+    features.hitRecords = hitRecords;
+  }
+
+  function showInfo(title, detail) {
+    popup.replaceChildren();
+    const heading = document.createElement('strong');
+    heading.textContent = title;
+    const description = document.createElement('span');
+    description.textContent = detail;
+    popup.append(heading, description);
+    popup.hidden = false;
+  }
+
+  function focus(index) {
+    selected = index;
+    const [x, north] = campusLocal(campusPlaces[index].xy);
+    target.x = x;
+    target.y = 0;
+    target.z = -north;
+    distance = 560;
+    phi = 0.78;
+    theta = 0.76;
+    showInfo(campusPlaces[index].name, campusPlaces[index].sub);
+    onPick(index);
+    render();
+  }
+
+  function reset() {
+    selected = -1;
+    target.x = 0;
+    target.y = 0;
+    target.z = 0;
+    distance = 2250;
+    theta = 0.78;
+    phi = 0.86;
+    popup.hidden = true;
+    render();
+  }
+
+  function pointInPolygon(point, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const a = ring[i], b = ring[j];
+      if (((a[1] > point[1]) !== (b[1] > point[1])) &&
+        (point[0] < (b[0] - a[0]) * (point[1] - a[1]) / ((b[1] - a[1]) || 1e-9) + a[0])) inside = !inside;
+    }
+    return inside;
+  }
+
+  function onPointerDown(event) {
+    dragging = true;
+    panning = event.button === 2 || event.shiftKey || event.button === 1;
+    startX = lastX = event.clientX;
+    startY = lastY = event.clientY;
+    canvas.setPointerCapture(event.pointerId);
+  }
+  function onPointerMove(event) {
+    if (!dragging) return;
+    const dx = event.clientX - lastX, dy = event.clientY - lastY;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    if (panning) {
+      const scale = distance / Math.max(250, height);
+      target.x -= dx * scale;
+      target.z += dy * scale;
+    } else {
+      theta -= dx * 0.005;
+      phi = Math.max(0.12, Math.min(1.48, phi + dy * 0.004));
+    }
+    render();
+  }
+  function onPointerUp(event) {
+    if (!dragging) return;
+    const moved = Math.abs(event.clientX - startX) + Math.abs(event.clientY - startY);
+    dragging = false;
+    if (moved >= 5) return;
+    const rect = canvas.getBoundingClientRect();
+    const point = [event.clientX - rect.left, event.clientY - rect.top];
+    const pin = renderedPins.find(item => Math.hypot(item.x - point[0], item.y - point[1]) < 14);
+    if (pin) { focus(pin.index); return; }
+    const hit = [...features.hitRecords].reverse().find(record => pointInPolygon(point, record.screen));
+    if (hit) showInfo(hit.building.name, `Approximate mapped building height: ${hit.building.height} m.`);
+    else popup.hidden = true;
+  }
+  function onWheel(event) {
+    event.preventDefault();
+    distance = Math.max(360, Math.min(4500, distance * (event.deltaY > 0 ? 1.12 : 0.89)));
+    render();
+  }
+  function onContextMenu(event) { event.preventDefault(); }
+  const resize = new ResizeObserver(render);
+  resize.observe(host);
+  canvas.addEventListener('pointerdown', onPointerDown);
+  canvas.addEventListener('pointermove', onPointerMove);
+  canvas.addEventListener('pointerup', onPointerUp);
+  canvas.addEventListener('wheel', onWheel, {passive: false});
+  canvas.addEventListener('contextmenu', onContextMenu);
+  const onResize = () => render();
+  window.addEventListener('resize', onResize);
+  if (selected >= 0) focus(selected);
+  else render();
+
+  return {
+    focus,
+    reset,
+    destroy() {
+      resize.disconnect();
+      window.removeEventListener('resize', onResize);
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      canvas.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointerup', onPointerUp);
+      canvas.removeEventListener('wheel', onWheel);
+      canvas.removeEventListener('contextmenu', onContextMenu);
+      host.replaceChildren();
+    }
+  };
 }
 
 function coordinate(point) {
