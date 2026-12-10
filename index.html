@@ -31,7 +31,7 @@ function campusLocal(xy) {
   return [(xy[0] + 111.651) * 84975, (xy[1] - 40.252) * 111100];
 }
 
-const FULL_CAMPUS_MODEL_URL = 'https://campusmodel.groups.et.byu.net/BYU_Model_3MX/App/';
+const FULL_CAMPUS_MODEL_URL = 'https://campusmodel.groups.et.byu.net/BYU_Model_3MX/App/#%2F';
 
 function setupCampusMap(selected, onPick) {
   const host = document.getElementById('campus3d');
@@ -80,7 +80,7 @@ function setupCampusMap(selected, onPick) {
         iframe.src = FULL_CAMPUS_MODEL_URL;
       }
     },
-    toggleView() {
+    async toggleView() {
       if (fallbackScene) {
         fallbackScene.destroy();
         fallbackScene = null;
@@ -88,9 +88,10 @@ function setupCampusMap(selected, onPick) {
         return false;
       }
       host.replaceChildren();
-      fallbackScene = setupFootprintMap(selected, onPick);
+      fallbackScene = await setupFootprintMap(selected, onPick);
       return true;
     },
+    get isFallback() { return !!fallbackScene; },
     destroy() {
       fallbackScene?.destroy();
       host.replaceChildren();
@@ -856,7 +857,7 @@ const chapters = [
     label: 'Campus landmarks',
     places: campusPlaces,
     note: 'The embedded model shows the full BYU campus without splitting it into building cutouts. If it does not load, choose “Use footprint 3D” above the map.',
-    legend: [['', 'Mapped buildings'], ['dark', 'Featured locations']],
+    legend: [],
     credit: 'BYU ROAM · Full campus 3MX model'
   }
 ];
@@ -930,11 +931,20 @@ async function renderMap() {
     return;
   }
 
-  byId('campusFallbackBtn').onclick = () => {
+  byId('campusFallbackBtn').onclick = async () => {
     if (!currentMap?.toggleView) return;
-    const usingFootprints = currentMap.toggleView();
+    const modeButton = byId('campusFallbackBtn');
+    modeButton.disabled = true;
+    let usingFootprints;
+    try {
+      usingFootprints = await currentMap.toggleView();
+    } finally {
+      modeButton.disabled = false;
+    }
     byId('campusFallbackBtn').textContent = usingFootprints ? 'Show full campus photo model' : 'Use footprint 3D';
     byId('credit').textContent = usingFootprints ? '© OpenStreetMap contributors · 3D footprint fallback' : 'BYU ROAM · Full campus 3MX model';
+    byId('fit').hidden = !usingFootprints;
+    byId('sceneHelp').textContent = usingFootprints ? 'Drag to orbit · Shift-drag to pan · Scroll to zoom · Click a building for details' : 'Use BYU viewer controls to explore the full campus.';
   };
 
   byId('fit').onclick = () => {
@@ -947,6 +957,8 @@ async function renderMap() {
     }
   };
 
+  byId('fit').hidden = chapter === 2 && !currentMap?.isFallback;
+  if (chapter === 2) byId('sceneHelp').textContent = 'Use BYU viewer controls to explore the full campus.';
   if (currentMap.invalidateSize) requestAnimationFrame(() => currentMap.invalidateSize());
 }
 
