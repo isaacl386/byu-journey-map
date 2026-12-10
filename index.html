@@ -9,7 +9,7 @@
 <section class="maparea" aria-label="Interactive map"><nav class="chapters" aria-label="Map chapters"><button>The handcart trail</button><button>My journey</button><button>BYU in 3D</button></nav><div class="stage"><div id="map" role="application" aria-label="Interactive Leaflet map"></div><div id="campus3d" role="application" aria-label="Interactive three-dimensional BYU campus map" hidden></div><div class="tools"><button id="campusFallbackBtn" hidden>Try photorealistic model</button><button id="fit">Reset view</button></div><div class="scene-help" id="sceneHelp" hidden>Drag to orbit · Shift-drag to pan · Scroll to zoom · Click a building for details</div></div><footer class="mapfoot"><div class="legend" id="legend"></div><span id="credit"></span></footer></section></main>
 <dialog id="sources"><button id="closeBtn">Close</button><h2>Map sources</h2>
 <p><b>The Willie company.</b> Selected stops follow the 1856 company history. The solid line follows the generalized Mormon Pioneer National Historic Trail west of Florence. Dashed segments across Iowa connect historical stops. <a href="https://byustudies.byu.edu/online-book/the-willie-handcart-company/introduction-the-willie-handcart-company">BYU Studies</a> · <a href="https://byustudies.byu.edu/online-book/the-willie-handcart-company/chapter-3-iowa-city-iowa-to-florence-nebraska-territory">Iowa trail journal</a> · <a href="https://history.churchofjesuschrist.org/chd/individual/john-linford-1808?lang=eng">John Linford’s record</a> · <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/04/16cook?lang=eng">Elder Cook’s April 2025 talk</a> · <a href="https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/National_Scenic_and_Historic_Trails_NSHT/FeatureServer">National trail GIS</a></p>
-<p><b>My journey.</b> The sequence and places come from the map’s creator. Las Vegas is his birthplace. The Trail of Hope marker honors his fourth-great-grandfather and is separate from his personal route. The Nauvoo crossing was at the Mississippi River. Lines connect approximate city locations and are schematic, not recorded flight paths. The plaque photo was provided by the creator.</p>
+<p><b>My journey.</b> The sequence and places come from the map’s creator. Las Vegas is his birthplace. He visited the Trail of Hope monument and other historical sites after graduating. The Trail of Hope is in Nauvoo, on the Mississippi River; the map shows it as a visited historical place, without drawing connecting route lines. The plaque photo was provided by the creator.</p>
 <p><b>BYU in 3D.</b> The map opens with 386 OpenStreetMap building footprints and approximate heights. Choose “Try photorealistic model” for the full-campus viewer; it requires WebGL, which some browsers or devices do not support. Switch back to the footprint view whenever needed.</p>
 <p><b>Campus photo model.</b> The optional full BYU campus 3MX viewer is provided by <a href="https://prismweb.groups.et.byu.net/gallery2/byu-3d-campus-model-2020/">BYU ROAM</a>. It reports that the device must support WebGL. The default campus model uses <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors (ODbL)</a>; mapped building heights are estimates.</p>
 <p><b>AI use statement (draft).</b> I used OpenAI ChatGPT to help code the map, research sources, and organize the material. I supplied the personal memories and perspective represented here, and I will review and revise the final wording before submitting so it reflects my thinking.</p>
@@ -696,7 +696,7 @@ function pointPopup(place, index, chapter, link) {
 
   if (place.history) {
     const story = document.createElement('p');
-    story.textContent = 'At Parley Street, pioneers crossed the Mississippi River in 1846 as they began the westward exodus. A nearby memorial lists John Linford among pioneers who died on the trail. This is an ancestral-history marker; it does not claim John traveled through Nauvoo.';
+    story.textContent = 'This is the Trail of Hope monument. I traveled to this site and many other historical sites after I graduated. I took this picture from the shore of the Mississippi River, where a monument displays the names of all the pioneers who died crossing the plains.';
     content.append(story);
     const image = document.createElement('img');
     image.src = 'assets/IMG_7395.webp';
@@ -705,7 +705,7 @@ function pointPopup(place, index, chapter, link) {
     image.style.cssText = 'display:block;width:100%;max-height:200px;object-fit:cover;border-radius:5px;margin:8px 0';
     content.append(image);
     const caption = document.createElement('small');
-    caption.textContent = 'Photo by the map’s creator · John Linford’s name on the plaque';
+    caption.textContent = 'John Linford’s name appears on the monument.';
     content.append(caption);
   }
 
@@ -790,46 +790,20 @@ function addHistoricRoute(map, places) {
   return group;
 }
 
-function addPersonalRoute(places) {
-  const group = L.layerGroup();
-  const personalPlaces = places.filter(place => !place.history);
-  const firstHalf = personalPlaces.slice(0, 3).map(place => coordinate(place.xy));
-  const returnHalf = personalPlaces.slice(2).map(place => coordinate(place.xy));
-
-  L.polyline(firstHalf, {
-    color: '#a3472d',
-    weight: 4,
-    opacity: 0.9,
-    lineCap: 'round'
-  }).bindTooltip('Las Vegas → Moapa Valley → Buenos Aires').addTo(group);
-
-  L.polyline(returnHalf, {
-    color: '#245b53',
-    weight: 4,
-    opacity: 0.9,
-    dashArray: '8 7',
-    lineCap: 'round'
-  }).bindTooltip('Return from Buenos Aires via Moapa Valley to BYU').addTo(group);
-
-  return group;
-}
-
 function setupAtlasMap(chapter, places, onPick) {
   const center = chapter === 0 ? [41.2, -102] : [10, -95];
   const {map} = createMapShell(center, chapter === 0 ? 5 : 3);
   const states = makeStateLayer();
-  const route = chapter === 0 ? addHistoricRoute(map, places) : addPersonalRoute(places);
+  const route = chapter === 0 ? addHistoricRoute(map, places) : null;
   const {group: markers, markers: markerList} = makeRouteMarkers(map, places, chapter, onPick);
 
-  route.addTo(map);
+  if (route) route.addTo(map);
   markers.addTo(map);
   states.addTo(map);
 
-  L.control.layers({}, {
-    'Route lines': route,
-    'State outlines': states,
-    'Locations': markers
-  }, {collapsed: true, position: 'topright'}).addTo(map);
+  const overlays = {'State outlines': states, 'Locations': markers};
+  if (route) overlays['Trail route'] = route;
+  L.control.layers({}, overlays, {collapsed: true, position: 'topright'}).addTo(map);
 
   const bounds = L.latLngBounds(places.map(place => coordinate(place.xy)));
   map.fitBounds(bounds, {padding: [45, 45], maxZoom: chapter === 0 ? 5 : 3});
@@ -866,18 +840,18 @@ const chapters = [
   {
     period: 'Personal journey · Nevada to Provo',
     title: 'My way to BYU',
-    intro: 'Las Vegas is where my story begins. I served a two-year mission in Buenos Aires, Argentina, returned to Moapa Valley, and then came to BYU. The Nauvoo marker honors my fourth-great-grandfather’s story; it is family history, not a stop on my personal route.',
+    intro: 'Las Vegas is where my story begins. I served a two-year mission in Buenos Aires, Argentina, returned to Moapa Valley, and then came to BYU. After graduating, I visited the Trail of Hope monument and other historical sites.',
     label: 'Locations in my story',
     places: [
       stop('Las Vegas', 'Nevada · birthplace', [-115.14, 36.17]),
       stop('Moapa Valley', 'Nevada · before my mission', [-114.47, 36.60]),
-      stop('Trail of Hope', 'Nauvoo, Illinois · 1846 pioneer departure', [-91.3923, 40.5417], {history: true}),
+      stop('Trail of Hope monument', 'Nauvoo, Illinois · visited after graduation', [-91.3923, 40.5417], {history: true}),
       stop('Buenos Aires', 'Argentina · two-year mission', [-58.38, -34.60]),
       stop('Moapa Valley', 'Nevada · return', [-114.47, 36.60]),
       stop('Brigham Young University', 'Provo, Utah', [-111.65, 40.25])
     ],
-    note: 'The colored route connects places from my life in sequence. The Trail of Hope marker is a separate family-history point. Lines are illustrative, not recorded flight paths.',
-    legend: [['', 'Journey to Buenos Aires'], ['dark', 'Return via Moapa Valley']],
+    note: 'These locations show places from my life and family history. I visited the Trail of Hope monument after graduating; no connecting route lines are drawn between these places.',
+    legend: [],
     credit: 'City and state locations · Natural Earth · U.S. Census'
   },
   {
