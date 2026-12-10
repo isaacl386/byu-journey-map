@@ -1,12 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#203e37"><title>The Way to BYU · A personal atlas</title><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.174.0/build/three.module.js"}}</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#203e37"><title>The Way to BYU · A personal atlas</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
-:root{--ink:#243c34;--ink2:#506257;--paper:#fbf8ee;--line:#d8dac9;--rust:#a3472d;--serif:Georgia,"Times New Roman",serif;--sans:"Source Sans 3","Segoe UI",Arial,sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 var(--sans)}button,a{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b85a2f;outline-offset:3px}button{touch-action:manipulation}.mast{background:#213e35;color:#fbf8ed;display:flex;align-items:center;justify-content:space-between;padding:15px clamp(18px,3.3vw,60px);border-bottom:3px solid #bc9768}.brand{display:flex;align-items:center;gap:14px}.brand svg{width:33px;height:40px}.brand h1{font:normal clamp(22px,2vw,33px)/1.1 var(--serif);margin:0}.course{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e6d8b4}.sources{border:1px solid #8b9d8e;background:transparent;color:inherit;padding:7px 13px;border-radius:4px;font-size:13px}.shell{display:grid;grid-template-columns:minmax(286px,26%) 1fr;min-height:calc(100svh - 74px)}.story{padding:clamp(18px,2.8vw,40px);padding-top:clamp(22px,3.5vh,50px);border-right:1px solid var(--line)}.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#745039}.story h2{font:normal clamp(30px,3.15vw,51px)/1.04 var(--serif);letter-spacing:-.045em;margin:12px 0}.intro{font-size:15px;line-height:1.55;color:var(--ink2);margin:0 0 16px}.reflection{margin:0 0 22px;border:1px solid #d7d2bd;border-radius:9px;background:#f4f0df}.reflection summary{cursor:pointer;list-style:none;padding:11px 13px;font-weight:700;font-size:13px;color:#684c32}.reflection summary::-webkit-details-marker{display:none}.reflection summary:after{content:'+';float:right;font-size:17px;line-height:1}.reflection[open] summary:after{content:'−'}.reflection>div{padding:0 13px 12px}.reflection h3{font:600 13px/1.3 var(--sans);margin:8px 0 2px;color:var(--ink)}.reflection p{font-size:12px;line-height:1.45;color:var(--ink2);margin:0}.reflection p.growth-note{border-bottom:1px solid #ded9c4;padding:3px 0 8px;margin:0 0 7px}.rule{border-top:1px solid var(--line);padding-top:16px}.places{list-style:none;padding:0;margin:8px 0 16px}.places li{position:relative}.places li:not(:last-child):before{content:"";position:absolute;left:17px;top:35px;bottom:-13px;border-left:1px solid #c7c6ac}.place{position:relative;display:flex;align-items:center;gap:12px;border:0;background:transparent;width:100%;text-align:left;padding:8px 6px 8px 4px;border-radius:5px}.place:hover,.place[aria-pressed=true]{background:#eeeeda}.num{background:var(--paper);border:1px solid #afa88a;border-radius:50%;display:grid;place-items:center;min-width:27px;height:27px;font:italic 14px var(--serif);color:var(--rust)}.place[aria-pressed=true] .num{background:var(--rust);color:white;border-color:var(--rust)}.place strong{display:block;font:normal 17px/1.14 var(--serif)}.place small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}.maparea{min-width:0;background:#f4f2e7;display:flex;flex-direction:column}.chapters{display:flex;border-bottom:1px solid var(--line);padding:0 clamp(4px,2.2vw,35px);background:var(--paper);gap:clamp(3px,1.8vw,24px)}.chapters button{padding:17px clamp(5px,1vw,16px) 13px;border:0;border-bottom:3px solid transparent;background:transparent;white-space:nowrap;font-size:14px;font-weight:600}.chapters button[aria-pressed=true]{border-color:var(--rust);color:var(--rust)}.stage{position:relative;flex:1;min-height:420px;isolation:isolate;overflow:hidden}.stage>#map,.stage>#campus3d{position:absolute;width:100%;height:100%;inset:0;background:#dce9e7}.stage>#campus3d{overflow:hidden;background:#dfe9e4}.stage>#campus3d iframe{display:block;width:100%;height:100%;border:0;background:#dfe9e4}.stage>#campus3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.stage>#campus3d canvas:active{cursor:grabbing}.campus-inspector{position:absolute;right:18px;bottom:18px;display:grid;gap:3px;min-width:190px;max-width:min(390px,70%);max-height:min(44vh,390px);overflow:auto;padding:12px 15px;border:1px solid #d5d7c7;border-radius:8px;background:#fffdf2f2;box-shadow:0 4px 18px #263d3026;color:#243c34;pointer-events:auto}.campus-inspector strong{font:normal 19px var(--serif)}.campus-inspector span{font-size:12px;color:#536157}.campus-inspector p{font-size:13px;line-height:1.5;margin:6px 0 0;color:#354b40}.scene-help{position:absolute;left:14px;bottom:14px;border:1px solid #d5d7c7;border-radius:7px;padding:8px 11px;background:#fffdf2e8;color:#435b50;font-size:11px;pointer-events:none}.leaflet-container{font:13px/1.45 var(--sans);background:#e4ecea}.leaflet-control-layers,.leaflet-bar a{color:#243c34!important;background:#fffdf4!important;border-color:#bec6b6!important}.leaflet-control-layers-expanded{padding:9px 11px}.leaflet-control-attribution{font-size:10px!important;background:#fbf8eedd!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fffdf5;color:#243c34}.leaflet-popup-content{min-width:150px;overflow-y:auto}.leaflet-popup-content h3{font:normal 19px var(--serif);margin:0 0 5px}.leaflet-popup-content p{margin:4px 0;color:#536157}.leaflet-popup-content a{color:#235e52}.map-pin{background:transparent;border:0}.map-pin span{display:grid;place-items:center;width:28px;height:28px;border:2px solid #fffdf4;border-radius:50%;background:#a3472d;color:white;font:bold 12px var(--sans);box-shadow:0 1px 5px #152c284d}.map-pin.return span{background:#245b53}.map-pin.heritage span{background:#a78336}.map-pin.campus span{background:#245b53}.leaflet-tooltip.campus-label{background:#fffdf4;border:1px solid #bec6b6;color:#243c34;font:600 11px var(--sans);padding:3px 7px;box-shadow:0 1px 4px #243c3422}.leaflet-tooltip.campus-label:before{display:none}.campus-building{filter:drop-shadow(2px 3px 1px #41544255)}.tools{position:absolute;left:58px;top:12px;display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}.tools button{background:#fffdf4f2;border:1px solid #c7c9b4;border-radius:4px;height:33px;min-width:35px;box-shadow:0 1px 4px #29423912;font-weight:600}.tools #fit{padding:0 9px;font-size:12px}.tools button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}.mapfoot{border-top:1px solid #c8ccbb;padding:10px clamp(12px,2vw,30px);display:flex;gap:14px;justify-content:space-between;align-items:center;color:#435b50;font-size:11px;background:#f5f4e9}.legend{display:flex;gap:15px;flex-wrap:wrap}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{width:23px;border-top:3px solid var(--rust)}.swatch.dash{border-top-style:dashed}.swatch.dark{border-color:#34675f}.mapfoot a,dialog a{color:#235e52}.caption{font:italic 14px/1.45 var(--serif);color:#55634e;margin:15px 0 0}.model-link{display:inline-block;margin-top:8px;font-style:normal;font-weight:650;color:#285e51;text-decoration-thickness:1px;text-underline-offset:3px}.status{margin-top:18px;color:#5a675d;font-size:12px}dialog{border:1px solid #b9c2aa;border-radius:8px;padding:clamp(18px,4vw,35px);max-width:min(560px,90vw);max-height:85svh;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#142e28a6}dialog h2{font:normal 30px var(--serif);margin:0 0 10px}dialog p{line-height:1.55}dialog a{overflow-wrap:anywhere}dialog button{float:right;background:transparent;border:1px solid #b4bba6;border-radius:4px;padding:4px 10px}#map text{user-select:none}#map [role=button]{cursor:pointer}
+:root{--ink:#243c34;--ink2:#506257;--paper:#fbf8ee;--line:#d8dac9;--rust:#a3472d;--serif:Georgia,"Times New Roman",serif;--sans:"Source Sans 3","Segoe UI",Arial,sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 var(--sans)}button,a{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b85a2f;outline-offset:3px}button{touch-action:manipulation}.mast{background:#213e35;color:#fbf8ed;display:flex;align-items:center;justify-content:space-between;padding:15px clamp(18px,3.3vw,60px);border-bottom:3px solid #bc9768}.brand{display:flex;align-items:center;gap:14px}.brand svg{width:33px;height:40px}.brand h1{font:normal clamp(22px,2vw,33px)/1.1 var(--serif);margin:0}.course{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e6d8b4}.sources{border:1px solid #8b9d8e;background:transparent;color:inherit;padding:7px 13px;border-radius:4px;font-size:13px}.shell{display:grid;grid-template-columns:minmax(286px,26%) 1fr;min-height:calc(100svh - 74px)}.story{padding:clamp(18px,2.8vw,40px);padding-top:clamp(22px,3.5vh,50px);border-right:1px solid var(--line)}.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#745039}.story h2{font:normal clamp(30px,3.15vw,51px)/1.04 var(--serif);letter-spacing:-.045em;margin:12px 0}.intro{font-size:15px;line-height:1.55;color:var(--ink2);margin:0 0 16px}.reflection{margin:0 0 22px;border:1px solid #d7d2bd;border-radius:9px;background:#f4f0df}.reflection summary{cursor:pointer;list-style:none;padding:11px 13px;font-weight:700;font-size:13px;color:#684c32}.reflection summary::-webkit-details-marker{display:none}.reflection summary:after{content:'+';float:right;font-size:17px;line-height:1}.reflection[open] summary:after{content:'−'}.reflection>div{padding:0 13px 12px}.reflection h3{font:600 13px/1.3 var(--sans);margin:8px 0 2px;color:var(--ink)}.reflection p{font-size:12px;line-height:1.45;color:var(--ink2);margin:0}.reflection p.growth-note{border-bottom:1px solid #ded9c4;padding:3px 0 8px;margin:0 0 7px}.rule{border-top:1px solid var(--line);padding-top:16px}.places{list-style:none;padding:0;margin:8px 0 16px}.places li{position:relative}.places li:not(:last-child):before{content:"";position:absolute;left:17px;top:35px;bottom:-13px;border-left:1px solid #c7c6ac}.place{position:relative;display:flex;align-items:center;gap:12px;border:0;background:transparent;width:100%;text-align:left;padding:8px 6px 8px 4px;border-radius:5px}.place:hover,.place[aria-pressed=true]{background:#eeeeda}.num{background:var(--paper);border:1px solid #afa88a;border-radius:50%;display:grid;place-items:center;min-width:27px;height:27px;font:italic 14px var(--serif);color:var(--rust)}.place[aria-pressed=true] .num{background:var(--rust);color:white;border-color:var(--rust)}.place strong{display:block;font:normal 17px/1.14 var(--serif)}.place small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}.maparea{min-width:0;background:#f4f2e7;display:flex;flex-direction:column}.chapters{display:flex;border-bottom:1px solid var(--line);padding:0 clamp(4px,2.2vw,35px);background:var(--paper);gap:clamp(3px,1.8vw,24px)}.chapters button{padding:17px clamp(5px,1vw,16px) 13px;border:0;border-bottom:3px solid transparent;background:transparent;white-space:nowrap;font-size:14px;font-weight:600}.chapters button[aria-pressed=true]{border-color:var(--rust);color:var(--rust)}.stage{position:relative;flex:1;min-height:420px;isolation:isolate;overflow:hidden}.stage>#map{position:absolute;width:100%;height:100%;inset:0;background:#dce9e7}.swatch.building{border-color:#9caa98}.swatch.landmark{border-color:#477d68}.campus-label{font-size:11px;color:#243c34;background:#fffdf2;border:1px solid #bec6b6;padding:2px 5px;border-radius:4px}.scene-help{position:absolute;left:14px;bottom:14px;border:1px solid #d5d7c7;border-radius:7px;padding:8px 11px;background:#fffdf2e8;color:#435b50;font-size:11px;pointer-events:none}.leaflet-container{font:13px/1.45 var(--sans);background:#e4ecea}.leaflet-control-layers,.leaflet-bar a{color:#243c34!important;background:#fffdf4!important;border-color:#bec6b6!important}.leaflet-control-layers-expanded{padding:9px 11px}.leaflet-control-attribution{font-size:10px!important;background:#fbf8eedd!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fffdf5;color:#243c34}.leaflet-popup-content{min-width:150px;overflow-y:auto}.leaflet-popup-content h3{font:normal 19px var(--serif);margin:0 0 5px}.leaflet-popup-content p{margin:4px 0;color:#536157}.leaflet-popup-content a{color:#235e52}.map-pin{background:transparent;border:0}.map-pin span{display:grid;place-items:center;width:28px;height:28px;border:2px solid #fffdf4;border-radius:50%;background:#a3472d;color:white;font:bold 12px var(--sans);box-shadow:0 1px 5px #152c284d}.map-pin.return span{background:#245b53}.map-pin.heritage span{background:#a78336}.map-pin.campus span{background:#245b53}.leaflet-tooltip.campus-label{background:#fffdf4;border:1px solid #bec6b6;color:#243c34;font:600 11px var(--sans);padding:3px 7px;box-shadow:0 1px 4px #243c3422}.leaflet-tooltip.campus-label:before{display:none}.campus-building{filter:drop-shadow(2px 3px 1px #41544255)}.tools{position:absolute;left:58px;top:12px;display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}.tools button{background:#fffdf4f2;border:1px solid #c7c9b4;border-radius:4px;height:33px;min-width:35px;box-shadow:0 1px 4px #29423912;font-weight:600}.tools #fit{padding:0 9px;font-size:12px}.tools button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}.mapfoot{border-top:1px solid #c8ccbb;padding:10px clamp(12px,2vw,30px);display:flex;gap:14px;justify-content:space-between;align-items:center;color:#435b50;font-size:11px;background:#f5f4e9}.legend{display:flex;gap:15px;flex-wrap:wrap}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{width:23px;border-top:3px solid var(--rust)}.swatch.dash{border-top-style:dashed}.swatch.dark{border-color:#34675f}.mapfoot a,dialog a{color:#235e52}.caption{font:italic 14px/1.45 var(--serif);color:#55634e;margin:15px 0 0}.model-link{display:inline-block;margin-top:8px;font-style:normal;font-weight:650;color:#285e51;text-decoration-thickness:1px;text-underline-offset:3px}.status{margin-top:18px;color:#5a675d;font-size:12px}dialog{border:1px solid #b9c2aa;border-radius:8px;padding:clamp(18px,4vw,35px);max-width:min(560px,90vw);max-height:85svh;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#142e28a6}dialog h2{font:normal 30px var(--serif);margin:0 0 10px}dialog p{line-height:1.55}dialog a{overflow-wrap:anywhere}dialog button{float:right;background:transparent;border:1px solid #b4bba6;border-radius:4px;padding:4px 10px}#map text{user-select:none}#map [role=button]{cursor:pointer}
 @media(min-width:761px){.shell{height:calc(100svh - 77px);min-height:520px}.story{overflow:auto}.stage{min-height:350px}}
 @media(max-width:760px){.mast{padding:10px 15px}.brand{gap:8px}.brand svg{width:24px;height:33px}.course{font-size:9px}.shell{display:flex;flex-direction:column}.maparea{order:-1}.chapters{justify-content:space-around;gap:0}.chapters button{font-size:12px;padding:11px 3px 9px}.stage{height:50svh;min-height:290px;flex:none}.mapfoot{align-items:flex-start;gap:5px;flex-wrap:wrap;font-size:10px;padding:7px 12px}.legend{gap:8px}.story{padding:19px 20px 26px}.story h2{font-size:32px}.intro{margin-bottom:12px}.places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 7px}.places li:before{display:none}.place{gap:7px}.place strong{font-size:15px}.place small{font-size:11px}.tools{right:auto;top:7px}.tools button{height:30px;min-width:31px}}
 </style></head><body>
 <header class="mast"><div class="brand"><svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2 36 26 20 47 4 26Z" fill="none" stroke="#d9c397"/><path d="m20 7-2 20 13-2z" fill="#dbc392"/><path d="m20 43 2-17-12 1z" fill="#9baf99"/></svg><div><div class="course">UNIV 101 · A personal atlas</div><h1>The Way to BYU</h1></div></div><button class="sources" id="sourcesBtn">Map sources</button></header>
 <main class="shell"><aside class="story"><div class="kicker" id="period"></div><h2 id="heading"></h2><p class="intro" id="intro"></p><details class="reflection"><summary>The three questions behind this map</summary><div><p class="growth-note">This semester, I learned through studying, prayer, friendships, devotionals, and trying new things. The places on this map show how those experiences helped me grow.</p><h3>Why am I at BYU?</h3><p>I came to BYU after serving a two-year mission in Buenos Aires. I want to keep learning and strengthen my faith in Jesus Christ.</p><h3>Who do I hope to become?</h3><p>Someone who follows Jesus Christ, keeps learning, and builds meaningful relationships.</p><h3>How can I serve others?</h3><p>By using what I learn and the encouragement I receive to serve and uplift people around me.</p></div></details><div class="kicker rule" id="listTitle"></div><ol class="places" id="places"></ol><p class="caption" id="note"></p></aside>
-<section class="maparea" aria-label="Interactive map"><nav class="chapters" aria-label="Map chapters"><button>The handcart trail</button><button>My journey</button><button>BYU in 3D</button></nav><div class="stage"><div id="map" role="application" aria-label="Interactive Leaflet map"></div><div id="campus3d" role="application" aria-label="Interactive three-dimensional BYU campus map" hidden></div><div class="tools"><button id="fit">Reset view</button></div><div class="scene-help" id="sceneHelp" hidden>Drag to orbit · Shift-drag to pan · Scroll to zoom · Click a building for details</div></div><footer class="mapfoot"><div class="legend" id="legend"></div><span id="credit"></span></footer></section></main>
+<section class="maparea" aria-label="Interactive map"><nav class="chapters" aria-label="Map chapters"><button>The handcart trail</button><button>My journey</button><button>BYU in 3D</button></nav><div class="stage"><div id="map" role="application" aria-label="Interactive Leaflet map"></div><div class="tools"><button id="fit">Reset view</button></div><div class="scene-help" id="sceneHelp" hidden>Drag to pan · Scroll to zoom · Click a landmark or building for details</div></div><footer class="mapfoot"><div class="legend" id="legend"></div><span id="credit"></span></footer></section></main>
 <dialog id="sources"><button id="closeBtn">Close</button><h2>Map sources</h2>
 <p><b>The Willie company.</b> Selected stops follow the 1856 company history. The solid line follows the generalized Mormon Pioneer National Historic Trail west of Florence. Dashed segments across Iowa connect historical stops. <a href="https://byustudies.byu.edu/online-book/the-willie-handcart-company/introduction-the-willie-handcart-company">BYU Studies</a> · <a href="https://byustudies.byu.edu/online-book/the-willie-handcart-company/chapter-3-iowa-city-iowa-to-florence-nebraska-territory">Iowa trail journal</a> · <a href="https://history.churchofjesuschrist.org/chd/individual/john-linford-1808?lang=eng">John Linford’s record</a> · <a href="https://www.churchofjesuschrist.org/study/general-conference/2025/04/16cook?lang=eng">Elder Cook’s April 2025 talk</a> · <a href="https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/National_Scenic_and_Historic_Trails_NSHT/FeatureServer">National trail GIS</a></p>
 <p><b>My journey.</b> The sequence and places come from the map’s creator. Las Vegas is his birthplace. He visited the Trail of Hope monument and other historical sites after graduating. The Trail of Hope is in Nauvoo, on the Mississippi River; the map shows it as a visited historical place, without drawing connecting route lines. The plaque photo was provided by the creator.</p>
@@ -28,555 +28,145 @@ const campusPlaces = [
   {name: 'Wilkinson Student Center', sub: 'Student center', xy: [-111.64753, 40.24857], story: 'Anything can happen at the Wilk. One of my best memories was going to the LARPing club with my friends on club opening night. It was super random and we never went back, but it taught me to have fun doing random things. I tried to do that more this semester, and it made for a lot of great memories, whether swing dancing at the Wilk or getting free food at a random ward dinner we stumbled into.'}
 ];
 
-function campusLocal(xy) {
-  return [(xy[0] + 111.651) * 84975, (xy[1] - 40.252) * 111100];
+function campusPoint(xy) {
+  return [40.252 + xy[1] / 111100, -111.651 + xy[0] / 84975];
 }
 
-async function setupCampusMap(selected, onPick) {
-  const THREE = await import('https://unpkg.com/three@0.174.0/build/three.module.js');
-  const host = document.getElementById('campus3d');
-  host.replaceChildren();
+function campusLandmarkIndex(name) {
+  if (name === 'Marriott Center') return 0;
+  if (name === 'LaVell Edwards Stadium') return 1;
+  if (name === 'Harold B. Lee Library') return 2;
+  if (['Helaman Halls', 'Hinckley Hall', 'Budge Hall', 'Stover Hall',
+    'Merrill Hall', 'Taylor Hall', 'May Hall', 'David John Hall'].includes(name)) return 3;
+  if (name === 'George Q. Cannon Center' || name === 'Cannon Center') return 4;
+  if (name === 'Ernest L. Wilkinson Student Center' || name === 'Wilkinson Student Center') return 5;
+  return -1;
+}
 
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#dfe9e4');
-  scene.fog = new THREE.Fog('#dfe9e4', 2100, 5200);
-  const camera = new THREE.PerspectiveCamera(38, 1, 1, 10000);
-  let renderer;
-  let vectorFallback = false;
-  try {
-    renderer = new THREE.WebGLRenderer({antialias: true, alpha: false});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  } catch {
-    return setupCampusCanvas(THREE, onPick);
+function campusPopup(place) {
+  const content = document.createElement('div');
+  const heading = document.createElement('h3');
+  heading.textContent = place.name;
+  const detail = document.createElement('p');
+  detail.textContent = place.sub;
+  content.append(heading, detail);
+  if (place.story) {
+    const story = document.createElement('p');
+    story.textContent = place.story;
+    content.append(story);
   }
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  host.append(renderer.domElement);
+  return content;
+}
 
-  scene.add(new THREE.AmbientLight(0xf8fbf5, 1.15));
-  scene.add(new THREE.HemisphereLight(0xf8fbf5, 0x839184, 1.2));
-  const sun = new THREE.DirectionalLight(0xfff3d8, 2.6);
-  sun.position.set(-700, 1200, 800);
-  sun.castShadow = !vectorFallback;
-  if (!vectorFallback) {
-    sun.shadow.mapSize.set(2048, 2048);
-    sun.shadow.camera.left = -1200;
-    sun.shadow.camera.right = 1200;
-    sun.shadow.camera.top = 1200;
-    sun.shadow.camera.bottom = -1200;
-  }
-  scene.add(sun);
+function addCampusBuildings(selected, onPick) {
+  const layer = L.layerGroup();
+  const renderer = L.canvas({padding: 0.6});
 
-  const target = new THREE.Vector3(0, 0, 0);
-  const floor = new THREE.Mesh(
-    new THREE.PlaneGeometry(1900, 2200),
-    new THREE.MeshLambertMaterial({color: '#e8e9dc'})
-  );
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -2;
-  floor.receiveShadow = true;
-  scene.add(floor);
-
-  const fieldMaterial = new THREE.MeshLambertMaterial({color: '#c6d2ad'});
-  for (const ring of DATA.fields) {
-    const shape = campusShape(THREE, ring);
-    const geometry = new THREE.ShapeGeometry(shape);
-    geometry.rotateX(-Math.PI / 2);
-    const field = new THREE.Mesh(geometry, fieldMaterial);
-    field.position.y = 0.15;
-    field.receiveShadow = true;
-    scene.add(field);
-  }
-
-  const pathPositions = [];
-  for (const [line] of DATA.paths) {
-    const stride = vectorFallback ? Math.max(1, Math.ceil((line.length - 1) / 6)) : 1;
-    let previous = line[0];
-    for (let i = stride; i < line.length; i += stride) {
-      const point = line[i];
-      pathPositions.push(previous[0], 0.3, -previous[1], point[0], 0.3, -point[1]);
-      previous = point;
-    }
-    if (line.length > 1 && previous !== line[line.length - 1]) {
-      const point = line[line.length - 1];
-      pathPositions.push(previous[0], 0.3, -previous[1], point[0], 0.3, -point[1]);
-    }
-  }
-  const pathGeometry = new THREE.BufferGeometry();
-  pathGeometry.setAttribute('position', new THREE.Float32BufferAttribute(pathPositions, 3));
-  scene.add(new THREE.LineSegments(pathGeometry, new THREE.LineBasicMaterial({
-    color: '#c4c8b7', transparent: true, opacity: 0.8
-  })));
-
-  const footprints = [];
-  const material = color => new THREE.MeshLambertMaterial({color});
-  const neutral = material('#d7d9c8');
-  const named = material('#bac9ac');
-  const landmarkMaterial = material('#a7b99a');
   for (const [ring, height, name] of DATA.buildings) {
-    if (ring.length < 4) continue;
-    const shape = campusShape(THREE, ring);
-    const geometry = new THREE.ExtrudeGeometry(shape, {
-      depth: Math.max(5, Number(height) || 9),
-      bevelEnabled: false,
-      curveSegments: 1
-    });
-    geometry.rotateX(-Math.PI / 2);
-    geometry.computeVertexNormals();
-    const isLandmark = campusPlaces.some(place => name &&
-      name.toLowerCase().includes(place.name.split(' ')[0].toLowerCase()));
-    const mesh = new THREE.Mesh(geometry, isLandmark ? landmarkMaterial : (name ? named : neutral));
-    mesh.userData = {name: name || 'Campus building', height: Number(height) || 9};
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    scene.add(mesh);
-    footprints.push(mesh);
-  }
+    if (!ring || ring.length < 4) continue;
+    const buildingHeight = Number(height) || 9;
+    const landmark = campusLandmarkIndex(name);
+    const emphasis = landmark >= 0 && (selected < 0 || landmark === selected);
+    const roof = ring.map(([x, y]) => [
+      40.252 + (y + buildingHeight) / 111100,
+      -111.651 + x / 84975
+    ]);
+    const style = {
+      renderer,
+      color: emphasis ? '#658068' : '#9caa98',
+      weight: emphasis ? 1.6 : 0.55,
+      fillColor: emphasis ? '#d3dbc6' : '#e3e5d8',
+      fillOpacity: 0.94,
+      interactive: true
+    };
 
-  const pinGroup = new THREE.Group();
-  scene.add(pinGroup);
+    if (landmark >= 0) {
+      const base = ring.map(campusPoint);
+      for (let i = 0; i < base.length - 1; i++) {
+        L.polygon([base[i], base[i + 1], roof[i + 1], roof[i]], {
+          renderer,
+          color: '#768872',
+          weight: 0.4,
+          fillColor: i % 2 ? '#9ba88f' : '#859780',
+          fillOpacity: 0.92,
+          interactive: false
+        }).addTo(layer);
+      }
+    }
+
+    const footprint = L.polygon(roof, style);
+    if (name) footprint.bindTooltip(name, {className: 'campus-label'});
+    const detail = document.createElement('div');
+    const title = document.createElement('h3');
+    title.textContent = name || 'Campus building';
+    const heightNote = document.createElement('p');
+    heightNote.textContent = 'OpenStreetMap footprint · estimated height: ' + buildingHeight + ' m';
+    detail.append(title, heightNote);
+    footprint.bindPopup(detail);
+    if (landmark >= 0) footprint.on('click', () => onPick(landmark));
+    footprint.addTo(layer);
+  }
+  return layer;
+}
+
+function setupCampusMap(selected, onPick) {
+  const map = L.map('map', {
+    center: campusPoint([0, 0]),
+    zoom: 16,
+    minZoom: 13,
+    maxZoom: 20,
+    zoomControl: true,
+    scrollWheelZoom: true,
+    preferCanvas: true
+  });
+
+  L.tileLayer(TILE_URL, {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+    maxZoom: 20,
+    maxNativeZoom: 19,
+    updateWhenIdle: true,
+    keepBuffer: 3
+  }).addTo(map);
+
+  const buildings = addCampusBuildings(selected, onPick);
+  buildings.addTo(map);
+  const landmarks = L.layerGroup();
+  const markers = [];
+
   campusPlaces.forEach((place, index) => {
-    const [x, north] = campusLocal(place.xy);
-    const pin = new THREE.Mesh(
-      new THREE.CylinderGeometry(7, 10, 25, 12),
-      material(index === selected ? '#a3472d' : '#477d68')
-    );
-    pin.position.set(x, 14, -north);
-    pin.userData.placeIndex = index;
-    pin.castShadow = true;
-    pinGroup.add(pin);
-    const head = new THREE.Mesh(
-      new THREE.SphereGeometry(9, 14, 10),
-      material(index === selected ? '#a3472d' : '#477d68')
-    );
-    head.position.set(x, 29, -north);
-    head.userData.placeIndex = index;
-    pinGroup.add(head);
-  });
-
-  const popup = document.createElement('div');
-  popup.className = 'campus-inspector';
-  popup.hidden = true;
-  host.append(popup);
-  const rendererPane = renderer.domElement;
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-  let theta = 0.78;
-  let phi = 0.68;
-  let distance = 1850;
-  let dragging = false;
-  let panning = false;
-  let lastX = 0;
-  let lastY = 0;
-  let startX = 0;
-  let startY = 0;
-  let frame = 0;
-
-  function draw() {
-    const width = Math.max(1, host.clientWidth);
-    const height = Math.max(1, host.clientHeight);
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    const sinPhi = Math.sin(phi);
-    camera.position.set(
-      target.x + distance * sinPhi * Math.sin(theta),
-      target.y + distance * Math.cos(phi),
-      target.z + distance * sinPhi * Math.cos(theta)
-    );
-    camera.lookAt(target);
-    renderer.render(scene, camera);
-    frame = 0;
-  }
-  function invalidate() {
-    if (!frame) frame = requestAnimationFrame(draw);
-  }
-  function focus(index) {
-    const [x, north] = campusLocal(campusPlaces[index].xy);
-    target.set(x, 0, -north);
-    distance = 560;
-    phi = 0.78;
-    theta = 0.76;
-    pinGroup.children.forEach(part => {
-      if (part.material) part.material.color.set(part.userData.placeIndex === index ? '#a3472d' : '#477d68');
+    const marker = L.marker([place.xy[1], place.xy[0]], {
+      icon: L.divIcon({
+        className: 'map-pin campus',
+        html: '<span>' + (index + 1) + '</span>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      }),
+      title: place.name,
+      riseOnHover: true,
+      zIndexOffset: 100 + index
     });
-    showInfo(campusPlaces[index].name, campusPlaces[index].sub, campusPlaces[index].story);
-    onPick(index);
-    invalidate();
-  }
-  function showInfo(title, detail, story = '') {
-    popup.replaceChildren();
-    const heading = document.createElement('strong');
-    heading.textContent = title;
-    const description = document.createElement('span');
-    description.textContent = detail;
-    popup.append(heading, description);
-    if (story) { const paragraph = document.createElement('p'); paragraph.textContent = story; popup.append(paragraph); }
-    popup.hidden = false;
-  }
-  function reset() {
-    target.set(0, 0, 0);
-    distance = 1850;
-    theta = 0.78;
-    phi = 0.68;
-    popup.hidden = true;
-    invalidate();
-  }
-
-  rendererPane.addEventListener('contextmenu', event => event.preventDefault());
-  rendererPane.addEventListener('pointerdown', event => {
-    dragging = true;
-    panning = event.button === 2 || event.shiftKey || event.button === 1;
-    lastX = event.clientX;
-    lastY = event.clientY;
-    startX = event.clientX;
-    startY = event.clientY;
-    rendererPane.setPointerCapture(event.pointerId);
-  });
-  rendererPane.addEventListener('pointermove', event => {
-    if (!dragging) return;
-    const dx = event.clientX - lastX;
-    const dy = event.clientY - lastY;
-    lastX = event.clientX;
-    lastY = event.clientY;
-    if (panning) {
-      const scale = distance / Math.max(250, host.clientHeight);
-      target.x -= dx * scale;
-      target.z += dy * scale;
-    } else {
-      theta -= dx * 0.005;
-      phi = Math.max(0.12, Math.min(1.48, phi + dy * 0.004));
-    }
-    invalidate();
-  });
-  rendererPane.addEventListener('pointerup', event => {
-    if (!dragging) return;
-    const moved = Math.abs(event.clientX - startX) + Math.abs(event.clientY - startY);
-    dragging = false;
-    if (moved < 5) {
-      const rect = rendererPane.getBoundingClientRect();
-      pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1,
-        -((event.clientY - rect.top) / rect.height) * 2 + 1);
-      raycaster.setFromCamera(pointer, camera);
-      const hit = raycaster.intersectObjects([...pinGroup.children, ...footprints], false)[0];
-      if (hit) {
-        const index = hit.object.userData.placeIndex;
-        if (Number.isInteger(index)) focus(index);
-        else showInfo(hit.object.userData.name,
-          `Approximate mapped building height: ${hit.object.userData.height} m.`);
-      } else popup.hidden = true;
-      invalidate();
-    }
-  });
-  rendererPane.addEventListener('wheel', event => {
-    event.preventDefault();
-    distance = Math.max(360, Math.min(4500, distance * (event.deltaY > 0 ? 1.12 : 0.89)));
-    invalidate();
-  }, {passive: false});
-  const resize = new ResizeObserver(invalidate);
-  resize.observe(host);
-  const onWindowResize = () => invalidate();
-  window.addEventListener('resize', onWindowResize);
-
-  host.querySelectorAll('[data-campus-focus]').forEach(button => {
-    button.addEventListener('click', () => focus(Number(button.dataset.campusFocus)));
-  });
-  if (selected >= 0) focus(selected);
-  else invalidate();
-
-  return {
-    focus,
-    reset,
-    destroy() {
-      cancelAnimationFrame(frame);
-      resize.disconnect();
-      window.removeEventListener('resize', onWindowResize);
-      renderer.dispose?.();
-      scene.traverse(object => {
-        object.geometry?.dispose?.();
-        if (Array.isArray(object.material)) object.material.forEach(material => material.dispose());
-        else object.material?.dispose?.();
-      });
-      host.replaceChildren();
-    }
-  };
-}
-
-function campusShape(THREE, ring) {
-  const shape = new THREE.Shape();
-  ring.forEach(([east, north], index) => {
-    const x = east;
-    const z = north;
-    if (index === 0) shape.moveTo(x, z);
-    else shape.lineTo(x, z);
-  });
-  shape.closePath();
-  return shape;
-}
-
-function setupCampusCanvas(THREE, onPick) {
-  const host = document.getElementById('campus3d');
-  host.replaceChildren();
-  const canvas = document.createElement('canvas');
-  canvas.setAttribute('aria-label', '3D campus map with orbit, pan, and zoom controls');
-  host.append(canvas);
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Canvas rendering is unavailable.');
-
-  const target = {x: 0, y: 0, z: 0};
-  let theta = 0.78;
-  let phi = 0.68;
-  let distance = 1850;
-  let selected = -1;
-  let dragging = false;
-  let panning = false;
-  let startX = 0;
-  let startY = 0;
-  let lastX = 0;
-  let lastY = 0;
-  let width = 1;
-  let height = 1;
-  let pixelRatio = 1;
-  let renderedBuildings = [];
-  let renderedPins = [];
-  let popup = document.createElement('div');
-  popup.className = 'campus-inspector';
-  popup.hidden = true;
-  host.append(popup);
-
-  const features = DATA.buildings.map(([ring, heightM, name], id) => {
-    const points = ring.slice(0, -1);
-    const center = points.reduce((sum, point) => [sum[0] + point[0] / points.length, sum[1] + point[1] / points.length], [0, 0]);
-    const knownLandmark = campusPlaces.some(place => name && name.toLowerCase().includes(place.name.split(' ')[0].toLowerCase()));
-    return {ring: points, height: Math.max(5, Number(heightM) || 9), name: name || 'Campus building', center, knownLandmark, id};
-  });
-
-  function project(east, north, elev = 0) {
-    const x = east - target.x;
-    const y = elev - target.y;
-    const z = -north - target.z;
-    const ct = Math.cos(theta), st = Math.sin(theta);
-    const cp = Math.cos(phi), sp = Math.sin(phi);
-    const right = x * ct - z * st;
-    const up = -x * cp * st + y * sp - z * cp * ct;
-    const depth = x * sp * st + y * cp + z * sp * ct;
-    const focal = height / (2 * Math.tan(38 * Math.PI / 360));
-    const perspective = focal / Math.max(80, distance - depth);
-    return [width / 2 + right * perspective, height / 2 - up * perspective, depth];
-  }
-
-  function polygon(points, fill, stroke, lineWidth = 0.7) {
-    if (!points.length) return;
-    ctx.beginPath();
-    ctx.moveTo(points[0][0], points[0][1]);
-    for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
-    ctx.closePath();
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
-  }
-
-  function render() {
-    const rect = host.getBoundingClientRect();
-    width = Math.max(1, rect.width);
-    height = Math.max(1, rect.height);
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    canvas.style.width = width + 'px';
-    canvas.style.height = height + 'px';
-    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    ctx.clearRect(0, 0, width, height);
-
-    ctx.fillStyle = '#e8e9dc';
-    ctx.fillRect(0, 0, width, height);
-    for (const field of DATA.fields) polygon(field.map(([x,n]) => project(x,n,0)), '#c6d2ad', '#b3c29e', 0.5);
-    ctx.beginPath();
-    for (const [line] of DATA.paths) {
-      const stride = Math.max(1, Math.ceil((line.length - 1) / 8));
-      let previous = line[0];
-      const start = project(previous[0], previous[1], 0.5);
-      ctx.moveTo(start[0], start[1]);
-      for (let i = stride; i < line.length; i += stride) {
-        previous = line[i];
-        const point = project(previous[0], previous[1], 0.5);
-        ctx.lineTo(point[0], point[1]);
-      }
-      if (previous !== line[line.length - 1]) {
-        const point = project(line[line.length - 1][0], line[line.length - 1][1], 0.5);
-        ctx.lineTo(point[0], point[1]);
-      }
-    }
-    ctx.strokeStyle = '#c3c9bb';
-    ctx.lineWidth = 1;
-    ctx.globalAlpha = 0.8;
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-
-    renderedBuildings = features.map(building => ({
-      building,
-      depth: project(building.center[0], building.center[1], building.height / 2)[2]
-    })).sort((a, b) => a.depth - b.depth);
-    const hitRecords = [];
-    for (const record of renderedBuildings) {
-      const {ring, height: buildingHeight, name, knownLandmark} = record.building;
-      const roof = ring.map(([x,n]) => project(x,n,buildingHeight));
-      for (let i = 0; i < ring.length; i++) {
-        const j = (i + 1) % ring.length;
-        const quad = [
-          project(ring[i][0], ring[i][1], 0),
-          project(ring[j][0], ring[j][1], 0),
-          project(ring[j][0], ring[j][1], buildingHeight),
-          project(ring[i][0], ring[i][1], buildingHeight)
-        ];
-        const facing = Math.cos(i * 2.1 + theta) * 0.12;
-      polygon(quad, knownLandmark ? (facing > 0 ? '#82947d' : '#73866f') : (facing > 0 ? '#a1ad98' : '#8d9a85'), '#768273', 0.45);
-      }
-      polygon(roof, knownLandmark ? '#b4c4a6' : (name === 'Campus building' ? '#c9cbb9' : '#becab2'), '#768273', 0.8);
-      hitRecords.push({screen: roof.map(point => [point[0], point[1]]), building: record.building});
-    }
-
-    renderedPins = campusPlaces.map((place, index) => {
-      const [x, north] = campusLocal(place.xy);
-      const base = project(x, north, 0);
-      const top = project(x, north, 35);
-      ctx.beginPath();
-      ctx.moveTo(base[0], base[1]);
-      ctx.lineTo(top[0], top[1]);
-      ctx.strokeStyle = index === selected ? '#a3472d' : '#3e7563';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(top[0], top[1], 9, 0, Math.PI * 2);
-      ctx.fillStyle = index === selected ? '#a3472d' : '#3e7563';
-      ctx.fill();
-      ctx.strokeStyle = '#fffdf4';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.fillStyle = '#fffdf4';
-      ctx.font = 'bold 10px Arial';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(String(index + 1), top[0], top[1] + 0.5);
-      return {index, x: top[0], y: top[1]};
+    marker.bindPopup(campusPopup(place), {
+      maxWidth: 360,
+      maxHeight: Math.max(180, Math.floor(map.getSize().y * 0.56)),
+      autoPan: true,
+      autoPanPadding: [18, 18]
     });
-    features.hitRecords = hitRecords;
-  }
+    marker.on('click', () => onPick(index));
+    marker.addTo(landmarks);
+    markers.push(marker);
+  });
 
-  function showInfo(title, detail, story = '') {
-    popup.replaceChildren();
-    const heading = document.createElement('strong');
-    heading.textContent = title;
-    const description = document.createElement('span');
-    description.textContent = detail;
-    popup.append(heading, description);
-    if (story) { const paragraph = document.createElement('p'); paragraph.textContent = story; popup.append(paragraph); }
-    popup.hidden = false;
-  }
+  landmarks.addTo(map);
+  L.control.layers({}, {
+    'Building footprints (estimated heights)': buildings,
+    'Six campus landmarks': landmarks
+  }, {collapsed: true, position: 'topright'}).addTo(map);
 
-  function focus(index) {
-    selected = index;
-    const [x, north] = campusLocal(campusPlaces[index].xy);
-    target.x = x;
-    target.y = 0;
-    target.z = -north;
-    distance = 560;
-    phi = 0.78;
-    theta = 0.76;
-    showInfo(campusPlaces[index].name, campusPlaces[index].sub, campusPlaces[index].story);
-    onPick(index);
-    render();
-  }
-
-  function reset() {
-    selected = -1;
-    target.x = 0;
-    target.y = 0;
-    target.z = 0;
-    distance = 1850;
-    theta = 0.78;
-    phi = 0.68;
-    popup.hidden = true;
-    render();
-  }
-
-  function pointInPolygon(point, ring) {
-    let inside = false;
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const a = ring[i], b = ring[j];
-      if (((a[1] > point[1]) !== (b[1] > point[1])) &&
-        (point[0] < (b[0] - a[0]) * (point[1] - a[1]) / ((b[1] - a[1]) || 1e-9) + a[0])) inside = !inside;
-    }
-    return inside;
-  }
-
-  function onPointerDown(event) {
-    dragging = true;
-    panning = event.button === 2 || event.shiftKey || event.button === 1;
-    startX = lastX = event.clientX;
-    startY = lastY = event.clientY;
-    canvas.setPointerCapture(event.pointerId);
-  }
-  function onPointerMove(event) {
-    if (!dragging) return;
-    const dx = event.clientX - lastX, dy = event.clientY - lastY;
-    lastX = event.clientX;
-    lastY = event.clientY;
-    if (panning) {
-      const scale = distance / Math.max(250, height);
-      target.x -= dx * scale;
-      target.z += dy * scale;
-    } else {
-      theta -= dx * 0.005;
-      phi = Math.max(0.12, Math.min(1.48, phi + dy * 0.004));
-    }
-    render();
-  }
-  function onPointerUp(event) {
-    if (!dragging) return;
-    const moved = Math.abs(event.clientX - startX) + Math.abs(event.clientY - startY);
-    dragging = false;
-    if (moved >= 5) return;
-    const rect = canvas.getBoundingClientRect();
-    const point = [event.clientX - rect.left, event.clientY - rect.top];
-    const pin = renderedPins.find(item => Math.hypot(item.x - point[0], item.y - point[1]) < 14);
-    if (pin) { focus(pin.index); return; }
-    const hit = [...features.hitRecords].reverse().find(record => pointInPolygon(point, record.screen));
-    if (hit) showInfo(hit.building.name, `Approximate mapped building height: ${hit.building.height} m.`);
-    else popup.hidden = true;
-  }
-  function onWheel(event) {
-    event.preventDefault();
-    distance = Math.max(360, Math.min(4500, distance * (event.deltaY > 0 ? 1.12 : 0.89)));
-    render();
-  }
-  function onContextMenu(event) { event.preventDefault(); }
-  const resize = new ResizeObserver(render);
-  resize.observe(host);
-  canvas.addEventListener('pointerdown', onPointerDown);
-  canvas.addEventListener('pointermove', onPointerMove);
-  canvas.addEventListener('pointerup', onPointerUp);
-  canvas.addEventListener('wheel', onWheel, {passive: false});
-  canvas.addEventListener('contextmenu', onContextMenu);
-  const onResize = () => render();
-  window.addEventListener('resize', onResize);
-  if (selected >= 0) focus(selected);
-    else render();
-
-  return {
-    focus,
-    reset,
-    destroy() {
-      resize.disconnect();
-      window.removeEventListener('resize', onResize);
-      canvas.removeEventListener('pointerdown', onPointerDown);
-      canvas.removeEventListener('pointermove', onPointerMove);
-      canvas.removeEventListener('pointerup', onPointerUp);
-      canvas.removeEventListener('wheel', onWheel);
-      canvas.removeEventListener('contextmenu', onContextMenu);
-      host.replaceChildren();
-    }
-  };
+  const bounds = L.latLngBounds(campusPlaces.map(place => [place.xy[1], place.xy[0]]));
+  map.fitBounds(bounds, {padding: [65, 55], maxZoom: 16});
+  map.__markers = markers;
+  map.__initialBounds = bounds.pad(0.2);
+  return map;
 }
 
 function coordinate(point) {
@@ -796,9 +386,9 @@ const chapters = [
     intro: 'Explore BYU through an interactive 3D map of campus buildings and approximate heights. Select a landmark or building, then orbit, pan, and zoom through the campus.',
     label: 'Campus landmarks',
     places: campusPlaces,
-    note: 'The map shows 386 OpenStreetMap building footprints with estimated heights. Click a landmark or building for details; drag to orbit, shift-drag to pan, and scroll to zoom.',
-    legend: [],
-    credit: '© OpenStreetMap contributors · estimated building heights'
+    note: 'Explore 386 OpenStreetMap building footprints, shown with approximate height. Click a numbered landmark for its story or a building for its name and estimated height. Pan and zoom to explore the campus.',
+    legend: [['building', 'Campus building footprints'], ['landmark', 'Six featured places']],
+    credit: '© OpenStreetMap contributors · approximate building heights'
   }
 ];
 
@@ -824,67 +414,34 @@ function focusPlace(index) {
   marker.openPopup();
 }
 
-async function renderMap() {
+function renderMap() {
   const thisRender = ++renderToken;
   const mapElement = byId('map');
-  const campusElement = byId('campus3d');
-  if (currentMap) {
-    if (currentMap.destroy) currentMap.destroy();
-    else currentMap.remove();
-  }
+  if (currentMap) currentMap.remove();
   currentMap = null;
   mapElement.replaceChildren();
+  mapElement.hidden = false;
 
-  if (chapter === 2) {
-    mapElement.hidden = true;
-    campusElement.hidden = false;
-    let campusScene;
-    try {
-      campusScene = await setupCampusMap(selected, index => {
+  currentMap = chapter === 2
+    ? setupCampusMap(selected, index => {
         selected = index;
         refreshPanel();
-      });
-    } catch (error) {
-      campusElement.replaceChildren();
-      const message = document.createElement('p');
-      message.className = 'scene-help';
-      message.hidden = false;
-      message.textContent = 'The 3D campus view could not load. Check your connection and reload this page.';
-      campusElement.append(message);
-      console.error('Unable to start campus 3D scene:', error);
-      return;
-    }
-    if (thisRender !== renderToken) {
-      campusScene.destroy();
-      return;
-    }
-    currentMap = campusScene;
-  } else {
-    mapElement.hidden = false;
-    campusElement.hidden = true;
-    currentMap = setupAtlasMap(chapter, chapters[chapter].places, focusPlace);
-  }
+      })
+    : setupAtlasMap(chapter, chapters[chapter].places, focusPlace);
+
   if (thisRender !== renderToken) {
-    if (currentMap.destroy) currentMap.destroy();
-    else currentMap.remove();
+    currentMap.remove();
     currentMap = null;
     return;
   }
 
-
-
   byId('fit').onclick = () => {
     selected = -1;
     refreshPanel();
-    if (chapter === 2) currentMap.reset();
-    else {
-      currentMap.closePopup();
-      currentMap.fitBounds(currentMap.__initialBounds, {padding: [24, 24]});
-    }
+    currentMap.closePopup();
+    currentMap.fitBounds(currentMap.__initialBounds, {padding: [24, 24]});
   };
-
   byId('fit').hidden = false;
-  if (chapter === 2) byId('sceneHelp').textContent = 'Drag to orbit · Shift-drag to pan · Scroll to zoom · Click a building for details';
   if (currentMap.invalidateSize) requestAnimationFrame(() => currentMap.invalidateSize());
 }
 
