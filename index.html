@@ -560,7 +560,7 @@ async function renderMap() {
       const message = document.createElement('p');
       message.className = 'scene-help';
       message.hidden = false;
-      message.textContent = 'The 3D campus view could not load. Check your connection and reload this page.';
+      message.textContent = 'The 3D campus view could not load: ' + (error?.message || 'unknown error');
       campusElement.append(message);
       console.error('Unable to start campus 3D scene:', error);
       return;
