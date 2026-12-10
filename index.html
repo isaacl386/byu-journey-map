@@ -39,35 +39,47 @@ async function setupCampusMap(selected, onPick) {
   scene.background = new THREE.Color('#dfe9e4');
   scene.fog = new THREE.Fog('#dfe9e4', 2100, 5200);
   const camera = new THREE.PerspectiveCamera(38, 1, 1, 10000);
-  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: false});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  let renderer;
+  let vectorFallback = false;
+  try {
+    renderer = new THREE.WebGLRenderer({antialias: true, alpha: false});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  } catch {
+    const {SVGRenderer} = await import('https://unpkg.com/three@0.174.0/examples/jsm/renderers/SVGRenderer.js');
+    renderer = new SVGRenderer();
+    renderer.setQuality('high');
+    vectorFallback = true;
+  }
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   host.append(renderer.domElement);
 
-  scene.add(new THREE.HemisphereLight(0xf8fbf5, 0x839184, 2.1));
+  scene.add(new THREE.AmbientLight(0xf8fbf5, 1.15));
+  scene.add(new THREE.HemisphereLight(0xf8fbf5, 0x839184, 1.2));
   const sun = new THREE.DirectionalLight(0xfff3d8, 2.6);
   sun.position.set(-700, 1200, 800);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.camera.left = -1200;
-  sun.shadow.camera.right = 1200;
-  sun.shadow.camera.top = 1200;
-  sun.shadow.camera.bottom = -1200;
+  sun.castShadow = !vectorFallback;
+  if (!vectorFallback) {
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.left = -1200;
+    sun.shadow.camera.right = 1200;
+    sun.shadow.camera.top = 1200;
+    sun.shadow.camera.bottom = -1200;
+  }
   scene.add(sun);
 
   const target = new THREE.Vector3(0, 0, 0);
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(1900, 2200),
-    new THREE.MeshStandardMaterial({color: '#e8e9dc', roughness: 1})
+    new THREE.MeshLambertMaterial({color: '#e8e9dc'})
   );
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -2;
   floor.receiveShadow = true;
   scene.add(floor);
 
-  const fieldMaterial = new THREE.MeshStandardMaterial({color: '#c6d2ad', roughness: 1});
+  const fieldMaterial = new THREE.MeshLambertMaterial({color: '#c6d2ad'});
   for (const ring of DATA.fields) {
     const shape = campusShape(THREE, ring);
     const geometry = new THREE.ShapeGeometry(shape);
@@ -80,9 +92,16 @@ async function setupCampusMap(selected, onPick) {
 
   const pathPositions = [];
   for (const [line] of DATA.paths) {
-    for (let i = 1; i < line.length; i++) {
-      const a = line[i - 1], b = line[i];
-      pathPositions.push(a[0], 0.3, -a[1], b[0], 0.3, -b[1]);
+    const stride = vectorFallback ? Math.max(1, Math.ceil((line.length - 1) / 6)) : 1;
+    let previous = line[0];
+    for (let i = stride; i < line.length; i += stride) {
+      const point = line[i];
+      pathPositions.push(previous[0], 0.3, -previous[1], point[0], 0.3, -point[1]);
+      previous = point;
+    }
+    if (line.length > 1 && previous !== line[line.length - 1]) {
+      const point = line[line.length - 1];
+      pathPositions.push(previous[0], 0.3, -previous[1], point[0], 0.3, -point[1]);
     }
   }
   const pathGeometry = new THREE.BufferGeometry();
@@ -92,9 +111,10 @@ async function setupCampusMap(selected, onPick) {
   })));
 
   const footprints = [];
-  const neutral = new THREE.MeshStandardMaterial({color: '#d7d9c8', roughness: 0.88, metalness: 0});
-  const named = new THREE.MeshStandardMaterial({color: '#bac9ac', roughness: 0.84, metalness: 0});
-  const landmarkMaterial = new THREE.MeshStandardMaterial({color: '#a7b99a', roughness: 0.8, metalness: 0});
+  const material = color => new THREE.MeshLambertMaterial({color});
+  const neutral = material('#d7d9c8');
+  const named = material('#bac9ac');
+  const landmarkMaterial = material('#a7b99a');
   for (const [ring, height, name] of DATA.buildings) {
     if (ring.length < 4) continue;
     const shape = campusShape(THREE, ring);
@@ -121,7 +141,7 @@ async function setupCampusMap(selected, onPick) {
     const [x, north] = campusLocal(place.xy);
     const pin = new THREE.Mesh(
       new THREE.CylinderGeometry(7, 10, 25, 12),
-      new THREE.MeshStandardMaterial({color: index === selected ? '#a3472d' : '#477d68'})
+      material(index === selected ? '#a3472d' : '#477d68')
     );
     pin.position.set(x, 14, -north);
     pin.userData.placeIndex = index;
@@ -129,7 +149,7 @@ async function setupCampusMap(selected, onPick) {
     pinGroup.add(pin);
     const head = new THREE.Mesh(
       new THREE.SphereGeometry(9, 14, 10),
-      new THREE.MeshStandardMaterial({color: index === selected ? '#a3472d' : '#477d68'})
+      material(index === selected ? '#a3472d' : '#477d68')
     );
     head.position.set(x, 29, -north);
     head.userData.placeIndex = index;
@@ -272,7 +292,7 @@ async function setupCampusMap(selected, onPick) {
       cancelAnimationFrame(frame);
       resize.disconnect();
       window.removeEventListener('resize', onWindowResize);
-      renderer.dispose();
+      renderer.dispose?.();
       scene.traverse(object => {
         object.geometry?.dispose?.();
         if (Array.isArray(object.material)) object.material.forEach(material => material.dispose());
