@@ -888,7 +888,7 @@ const chapters = [
     places: campusPlaces,
     note: 'The campus footprint view loads first and includes mapped buildings with estimated heights. Choose “Try photorealistic model” to open BYU’s full-campus viewer; that viewer requires WebGL.',
     legend: [],
-    credit: 'BYU ROAM · Full campus 3MX model'
+    credit: '© OpenStreetMap contributors · estimated building heights'
   }
 ];
 
@@ -1030,7 +1030,9 @@ function refreshPanel() {
   byId('intro').textContent = current.intro;
   byId('listTitle').textContent = current.label;
   byId('note').textContent = current.note;
-  byId('credit').textContent = current.credit;
+  byId('credit').textContent = chapter === 2 && currentMap
+    ? (currentMap.isFallback ? '© OpenStreetMap contributors · estimated building heights' : 'BYU ROAM · Full campus photogrammetry model')
+    : current.credit;
   byId('sceneHelp').hidden = chapter !== 2;
   byId('campusFallbackBtn').hidden = chapter !== 2;
   renderPlaceList(current.places);
